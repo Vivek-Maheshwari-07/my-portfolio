@@ -1,0 +1,299 @@
+/* Hallmark · shape: an atlas of nine folios over a live 3D island, then a pinned board · genre: atmospheric · theme: custom · job: hire · idea: "the atlas of the north: the island first, then each House as a folio, then every project pinned" · vibe: "aged paper, iron-gall ink, snow, a red ink stroke"
+ * paper: oklch(92% 0.03 84) · accent: oklch(46% 0.16 27) · display: UnifrakturMaguntia · body: Source Serif 4 · hero: the whole island from high above, the name on a folio beside it · nav: wordmark left, two ink buttons · footer: one quiet line · imagery: ink engravings drawn from the 3D castles, and real screenshots on the board · signature: the island drifting under thin cloud, then the descent to the first House
+ * axes: light/ancient/warm · posture: paper folios over the live land, ink and one red · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E5 S5 R4 V5 · weakest: R, the small projects on the board are words only, there are no pictures of them yet */
+/* Hallmark · waive 44c · the canvas behind the hero is the whole island, drawn live and filling the screen · the folio sits beside it on purpose */
+/* Hallmark · waive 71 · on a board note the title sits under its picture as its caption · a note is one object, picture and title read together */
+/* Hallmark · waive 37 · tokens.css still names v1's Texturina and Alegreya, which v2 overrides and never loads · v2 ships two families, UnifrakturMaguntia and Source Serif 4 */
+/* Hallmark · waive 79 · below the opening folio is the island itself, live, filling the screen · the space is the map, not an empty band */
+/* Hallmark · waive 77 · the ledger is four real rows in a table, set beside its heading · inventing more results would break 46a */
+@import url("../tokens.css");
+@import url("../base.css");
+@import "@fontsource/unifrakturmaguntia";
+@import "@fontsource-variable/source-serif-4";
+@import "@fontsource-variable/source-serif-4/standard-italic.css";
+@import "lenis/dist/lenis.css";
+
+:root {
+  --paper: oklch(92% 0.03 84);
+  --paper-2: oklch(89% 0.035 82);
+  --paper-deep: oklch(84% 0.04 80);
+  --ink: oklch(22% 0.02 60);
+  --ink-2: oklch(33% 0.02 60);
+  --ink-muted: oklch(44% 0.02 62);
+  --red: oklch(46% 0.16 27);
+  --red-deep: oklch(38% 0.14 27);
+  --rule: oklch(28% 0.02 60 / 0.55);
+  --lift: oklch(18% 0.02 60 / 0.32);
+  --tape: oklch(95% 0.02 90 / 0.62);
+  --focus-ink: oklch(45% 0.16 255);
+  --night: oklch(14% 0.012 60);
+  --veil: oklch(92% 0.03 84 / 0.82);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.16 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M4 11 C 80 5, 170 4, 240 6 S 360 9, 396 4' fill='none' stroke='%23a3281e' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M30 13 C 120 9, 250 8, 330 10' fill='none' stroke='%23a3281e' stroke-width='1.6' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E");
+
+  --font-black: "UnifrakturMaguntia", ui-serif, serif;
+  --font-display: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  --font-body: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-accent: var(--red);
+  --color-focus: var(--focus-ink);
+
+  --nav-h: 76px;
+  --edge: max(var(--gutter), calc((100% - var(--container)) / 2));
+  --folio-w: min(44rem, 60vw);
+  --text-name: clamp(2.8rem, 4.2vw + 1rem, 5.2rem);
+  --text-house: clamp(2rem, 1.5vw + 1.1rem, 3rem);
+
+  /* House colours, the same as v1: the banners in the 3D land read these too */
+  --house-arrival-field: oklch(26% 0.02 250);
+  --house-arrival-charge: oklch(93% 0.02 240);
+  --house-govresolve-field: oklch(36% 0.08 252);
+  --house-govresolve-charge: oklch(92% 0.025 85);
+  --house-provenance-field: oklch(35% 0.12 22);
+  --house-provenance-charge: oklch(80% 0.13 80);
+  --house-pharmsignals-field: oklch(38% 0.07 158);
+  --house-pharmsignals-charge: oklch(89% 0.01 240);
+  --house-sovereign-field: oklch(31% 0.012 250);
+  --house-sovereign-charge: oklch(96% 0.005 250);
+  --house-intervue-field: oklch(71% 0.13 76);
+  --house-intervue-charge: oklch(23% 0.02 60);
+  --house-erp-field: oklch(50% 0.14 44);
+  --house-erp-charge: oklch(24% 0.012 60);
+}
+
+html { scroll-padding-top: 0; }
+body { background: var(--paper); color: var(--ink); font-size: 1.0625rem; }
+
+.skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-toast); background: var(--ink); color: var(--paper); padding: var(--space-xs) var(--space-md); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* ---------- ink buttons: a boxed rule, pressed like a stamp ---------- */
+.ink-btn {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0 var(--space-lg);
+  background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 700; font-size: var(--text-md); white-space: nowrap;
+  border: 2px solid var(--ink); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--ink);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.ink-btn:hover { background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 3px var(--paper); }
+.ink-btn:active { transform: translateY(1px); }
+.ink-btn:focus-visible { outline: 3px solid var(--focus-ink); outline-offset: 3px; }
+.ink-btn-red { color: var(--red); border-color: var(--red); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--red); }
+.ink-btn-red:hover { background: var(--red); color: var(--paper); box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 3px var(--paper); }
+.ink-btn-small { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+
+/* ---------- the top bar ---------- */
+.top {
+  position: fixed; inset: 0 0 auto 0; z-index: var(--z-sticky-nav); height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-inline: var(--edge);
+}
+.wordmark { font-family: var(--font-black); font-size: var(--text-2xl); color: var(--ink); text-decoration: none; padding: 0.2em 0.5em; background: var(--veil); }
+.wordmark:focus-visible { outline: 3px solid var(--focus-ink); outline-offset: 2px; }
+.top nav { display: flex; gap: var(--space-sm); }
+
+/* ---------- the land behind everything ---------- */
+.world { position: fixed; inset: 0; z-index: 0; background: var(--night); }
+#realm { width: 100%; height: 100%; display: block; }
+.no-webgl .world, html:not(.js) .world { background: url("/poster.jpg") 70% 40% / cover no-repeat var(--night); }
+.no-webgl #realm { display: none; }
+
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.house-label {
+  position: absolute; left: 0; top: 0; pointer-events: auto; text-decoration: none;
+  display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 32px;
+  padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-2xs); translate: -50% calc(-100% - 10px);
+  background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); font-size: var(--text-sm); font-weight: 700; white-space: nowrap;
+  box-shadow: 0 2px 0 var(--lift);
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+.house-label::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 10px; background: var(--ink); }
+.house-label .sigil { width: 22px; height: 22px; display: block; flex: none; }
+.house-label:hover { background: var(--paper-2); }
+.house-label.is-hidden { opacity: 0; pointer-events: none; }
+
+/* ---------- the loader: paper and ink, the real progress ---------- */
+.loader { display: none; }
+.js .loader {
+  display: grid; place-content: center; justify-items: center; gap: var(--space-sm); position: fixed; inset: 0; z-index: var(--z-toast);
+  background: var(--grain), var(--paper); transition: opacity var(--dur-long) var(--ease-out), visibility var(--dur-long);
+}
+.loader-title { font-family: var(--font-black); font-size: var(--text-display-s); color: var(--ink); }
+.loader-text { font-style: italic; color: var(--ink-2); font-size: var(--text-lg); }
+.loader-pct { color: var(--red); font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; margin-left: var(--space-2xs); }
+.is-loaded .loader { opacity: 0; visibility: hidden; }
+.is-repeat .loader { transition-duration: var(--dur-short); }
+
+/* ---------- the journey: a folio rests at each stop while the camera does ---------- */
+main { position: relative; z-index: var(--z-raised); }
+.journey { pointer-events: none; }
+.journey a, .journey .folio { pointer-events: auto; }
+.stop { min-height: 180svh; padding: calc(var(--nav-h) + var(--space-sm)) var(--edge) 0; }
+.stop-island { min-height: 170svh; }
+.stop-last { min-height: 100svh; }
+.folio { position: sticky; top: calc(var(--nav-h) + var(--space-sm)); }
+
+.folio {
+  width: min(100%, var(--folio-w)); padding: var(--space-md) var(--space-xl) var(--space-lg);
+  background: var(--grain), linear-gradient(170deg, var(--paper), var(--paper-2));
+  color: var(--ink); border: 1px solid var(--rule);
+  box-shadow: 0 1px 0 var(--paper-deep), 0 18px 40px -18px var(--lift);
+}
+.folio-hero { width: min(100%, 640px); }
+/* the opening folio is a masthead: the name itself in blackletter over a double rule, struck through with red ink below */
+.folio-head-hero { display: block; text-align: left; padding-bottom: var(--space-md); }
+.name-black {
+  font-family: var(--font-black); font-weight: 400; font-size: clamp(2.5rem, 3.2vw + 1rem, 4.8rem); line-height: 1.05; letter-spacing: 0; color: var(--ink); overflow-wrap: normal; text-wrap: balance;
+  padding-bottom: var(--space-md); background: var(--stroke) left bottom / min(100%, 24rem) 16px no-repeat;
+}
+.name-black:focus { outline: none; }
+.folio-hero .line { font-size: var(--text-xl); max-width: 30ch; }
+/* the opening folio rests near the middle of the screen, beside the island */
+.stop-island { --rest: max(calc(var(--nav-h) + var(--space-sm)), calc(50svh - 11rem)); padding-top: var(--rest); }
+.stop-island .folio { top: var(--rest); }
+.folio-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: var(--space-md); padding-bottom: var(--space-xs); border-bottom: 3px double var(--ink); }
+.folio-head > span { font-size: var(--text-sm); color: var(--ink-2); padding-bottom: var(--space-2xs); border-bottom: 1px solid var(--rule); }
+.folio-head > span:last-child { text-align: right; }
+.folio-title { font-family: var(--font-black); font-size: clamp(1.9rem, 1.6vw + 1rem, 2.6rem); line-height: 1; color: var(--ink); }
+.folio-sub { display: flex; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; padding-block: var(--space-xs); border-bottom: 1px solid var(--rule); font-style: italic; color: var(--ink-2); font-size: var(--text-sm); }
+.folio-sub .words { color: var(--red); font-weight: 700; }
+
+.name {
+  margin-top: var(--space-lg); font-family: var(--font-display); font-weight: 800; font-size: var(--text-name); line-height: 0.98; letter-spacing: -0.025em; color: var(--ink);
+  padding-bottom: var(--space-sm); background: var(--stroke) left bottom / min(100%, 20rem) 14px no-repeat;
+}
+.name-house { font-size: var(--text-house); margin-top: var(--space-sm); }
+.name:focus { outline: none; }
+.line { margin-top: var(--space-md); font-style: italic; font-size: var(--text-lead); line-height: 1.4; color: var(--ink-2); max-width: 34ch; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+
+.folio-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: var(--space-xl); align-items: start; }
+.folio-sigil { width: 48px; height: 48px; margin-top: var(--space-md); }
+.facts { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; gap: var(--space-2xs); }
+.facts li { padding-left: var(--space-lg); position: relative; font-weight: 700; }
+.facts li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 12px; height: 2px; background: var(--red); }
+.stack { margin-top: var(--space-sm); color: var(--ink-muted); font-size: var(--text-sm); }
+
+/* an engraved plate, taped to the folio */
+.plate { margin: var(--space-2xl) 0 0; position: relative; rotate: 1.6deg; }
+.plate img { width: 100%; height: auto; border: 1px solid var(--rule); box-shadow: 0 10px 22px -10px var(--lift); }
+.plate::before { content: ""; position: absolute; top: calc(var(--space-sm) * -1); left: 32%; width: 34%; height: 26px; background: var(--tape); rotate: -3deg; box-shadow: 0 1px 2px var(--lift); z-index: 1; }
+.plate figcaption { margin-top: var(--space-xs); font-style: italic; font-size: var(--text-sm); color: var(--ink-muted); }
+
+.ledger { width: 100%; border-collapse: collapse; margin-top: var(--space-lg); }
+.ledger col.c-event { width: 32%; } .ledger col.c-result { width: 32%; }
+.ledger th { text-align: left; font-weight: 700; padding: 0 var(--space-sm) var(--space-xs) 0; border-bottom: 3px double var(--ink); }
+.ledger td { padding: var(--space-sm) var(--space-sm) var(--space-sm) 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-2); }
+.ledger td:first-child { font-weight: 700; color: var(--ink); }
+
+/* ---------- the route: a line of numerals along the foot of the map, the current one named in red ---------- */
+.hud {
+  position: fixed; right: var(--edge); bottom: var(--space-lg); z-index: var(--z-sticky);
+  display: flex; align-items: stretch; gap: var(--space-sm);
+  transition: opacity var(--dur-short) var(--ease-out), visibility var(--dur-short);
+}
+.hud.is-away { opacity: 0; visibility: hidden; }
+.route { list-style: none; margin: 0; padding: 0 var(--space-2xs); display: flex; align-items: stretch; background: var(--grain), var(--paper); border: 2px solid var(--ink); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--ink); }
+.route a { display: flex; align-items: center; gap: var(--space-2xs); height: 100%; min-height: 46px; min-width: 34px; justify-content: center; padding: 0 var(--space-xs); color: var(--ink-muted); text-decoration: none; font-size: var(--text-sm); position: relative; }
+.route a:hover { color: var(--ink); }
+.route a:focus-visible { outline: 2px solid var(--focus-ink); outline-offset: -4px; }
+.route-num { font-variant-numeric: tabular-nums; font-weight: 700; }
+.route-name { display: none; font-weight: 700; white-space: nowrap; }
+.route a.is-past { color: var(--ink-2); }
+.route a.is-here { color: var(--red); }
+.route a.is-here .route-name { display: inline; }
+.route a.is-here::after { content: ""; position: absolute; left: var(--space-xs); right: var(--space-xs); bottom: 6px; height: 2px; background: var(--red); }
+.next { justify-content: center; }
+
+/* ---------- the board: every project pinned on paper ---------- */
+.board-band { position: relative; background: var(--grain), var(--paper); padding-block: var(--section-gap-s); scroll-margin-top: 0; border-top: 3px double var(--ink); }
+.board-head { text-align: center; padding-bottom: var(--space-sm); margin-bottom: var(--space-2xl); border-bottom: 3px double var(--ink); }
+.board-title { font-size: clamp(3rem, 5vw + 1rem, 6rem); }
+.board-head .folio-sub { max-width: 100%; border-top: 1px solid var(--rule); margin-top: var(--space-sm); }
+.board { list-style: none; margin: 0; padding: 0; columns: 3 17rem; column-gap: var(--space-2xl); }
+.note {
+  break-inside: avoid; margin: 0 0 var(--space-2xl); padding: var(--space-lg); position: relative;
+  background: var(--grain), var(--paper-2); color: var(--ink); border: 1px solid var(--rule);
+  box-shadow: 0 14px 26px -16px var(--lift);
+  --tilt: -1.2deg; transform: rotate(var(--tilt));
+  transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-long) var(--ease-out);
+}
+.note::before { content: ""; position: absolute; top: -12px; left: 36%; width: 30%; height: 24px; background: var(--tape); rotate: 2deg; box-shadow: 0 1px 2px var(--lift); }
+.note:nth-child(3n + 2) { --tilt: 1deg; }
+.note:nth-child(3n) { --tilt: -0.5deg; }
+.note:nth-child(4n) { --tilt: 1.4deg; }
+.note:hover, .note:focus-within { transform: rotate(0deg) translateY(-3px); }
+.note img { width: 100%; height: auto; margin-bottom: var(--space-lg); border: 1px solid var(--rule); filter: sepia(0.25) saturate(0.85); }
+.note h3 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); line-height: 1.05; letter-spacing: -0.015em; }
+.note h3 a { color: inherit; text-decoration: none; }
+.note h3 a::after { content: ""; position: absolute; inset: 0; }
+.note h3 a:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.note:has(a:focus-visible) { outline: 3px solid var(--focus-ink); outline-offset: 4px; }
+.note h3 a:focus-visible { outline: none; }
+.note-words { margin-top: var(--space-2xs); font-style: italic; color: var(--red); font-weight: 700; }
+.note-line { margin-top: var(--space-xs); color: var(--ink-2); }
+.note-plain { background: var(--grain), var(--paper); }
+.tab { display: inline-block; font-style: italic; font-weight: 700; color: var(--red); border: 2px solid var(--red); padding: 0.3em 0.5em; rotate: -2deg; font-size: var(--text-lg); }
+.glance { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; gap: var(--space-xs); }
+.glance li { padding-left: var(--space-lg); position: relative; font-weight: 700; font-size: var(--text-lg); line-height: 1.3; }
+.glance li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 12px; height: 2px; background: var(--red); }
+.armoury { margin: var(--space-md) 0 0; display: grid; gap: var(--space-sm); }
+.armoury div { border-top: 1px solid var(--rule); padding-top: var(--space-xs); }
+.armoury dt { font-weight: 700; }
+.armoury dd { margin: var(--space-3xs) 0 0; color: var(--ink-2); }
+.js .note.is-waiting { opacity: 0; transform: translateY(20px) rotate(var(--tilt)); }
+
+.foot { position: relative; z-index: var(--z-raised); background: var(--paper-2); border-top: 1px solid var(--rule); padding-block: var(--space-xl); }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); color: var(--ink-muted); font-size: var(--text-sm); }
+.foot a { color: var(--red); }
+.foot a:focus-visible { outline: 2px solid var(--focus-ink); outline-offset: 2px; }
+
+/* ---------- a plate being engraved: only the land ---------- */
+.engrave body > :not(.world) { display: none !important; }
+.engrave .labels { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-btn, .house-label, .hud, .note, .loader { transition: none; }
+  .js .note.is-waiting { opacity: 1; transform: rotate(var(--tilt)); }
+}
+
+/* ---------- narrow screens: the island above, the folio below ---------- */
+@media (max-width: 62rem) {
+  .folio-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .plate { max-width: 26rem; }
+}
+@media (max-width: 56rem) {
+  .stop { min-height: 150svh; padding-top: 50vh; }
+  .stop-island { padding-top: 46vh; }
+  .folio { position: relative; top: auto; width: 100%; padding: var(--space-md) var(--space-md) var(--space-lg); }
+  .folio-head { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .folio-head > span { display: none; }
+  .hud { left: var(--gutter); right: var(--gutter); bottom: var(--space-xs); }
+  .hud .next { flex: 1; }
+  .route { display: none; }
+  .house-label span { display: none; }
+  .house-label { padding: var(--space-2xs); }
+  .top nav .ink-btn:not(.ink-btn-red) { display: none; }
+  .wordmark { font-size: var(--text-lg); white-space: nowrap; }
+  .board { columns: 1; }
+  .ink-btn { white-space: normal; text-align: center; padding-block: var(--space-2xs); }
+}
+
+/* a short or middling screen: the legend folds to its one button, and the folio loses its quietest line */
+@media (max-width: 75rem) {
+  .hud .route { display: none; }
+}
+@media (max-height: 50rem) and (min-width: 56.01rem) {
+  .stack { display: none; }
+  .folio-sigil { width: 40px; height: 40px; margin-top: var(--space-sm); }
+  .name-house { margin-top: var(--space-xs); }
+  .line { font-size: var(--text-lg); margin-top: var(--space-sm); }
+  .actions { margin-top: var(--space-md); }
+}
+
+/* past the map the bar sits on paper of its own, over the board */
+.top { transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.top.is-solid { background: var(--grain), var(--paper); box-shadow: 0 1px 0 var(--rule); }
+.top.is-solid .wordmark { background: none; }
+@media (prefers-reduced-motion: reduce) { .top { transition: none; } }

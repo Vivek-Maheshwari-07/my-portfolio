@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vivek Maheshwari, AI and full-stack developer</title>
+    <meta name="description" content="Vivek Maheshwari builds AI that has to be right: cited answers, checked evidence, honest refusals. Third-year CSE at CSPIT, CHARUSAT." />
+    <meta name="theme-color" content="#0f0c09" />
+    <meta property="og:title" content="Vivek Maheshwari, AI and full-stack developer" />
+    <meta property="og:description" content="Six projects as six Houses on a snowy northern map. Cited answers, checked evidence, honest refusals." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/poster.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/terrain/height.u16.deflate" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="/terrain/masks.u8.deflate" as="fetch" crossorigin="anonymous" />
+    <script>
+      document.documentElement.classList.add('js');
+      try { if (sessionStorage.getItem('realm-seen') === '1') document.documentElement.classList.add('is-repeat'); } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="./src/site/site.css" />
+    <script type="module" src="./src/site/main.ts"></script>
+  </head>
+  <body>
+    <div class="loader" id="loader" role="status">
+      <p class="loader-text">Unrolling the map <span class="loader-pct" aria-hidden="true"><span id="load-pct">000</span>%</span></p>
+    </div>
+    <a class="skip" href="#govresolve">Skip to the projects</a>
+
+    <header class="top">
+      <a class="wordmark" href="#arrival">Vivek Maheshwari</a>
+      <nav aria-label="Shortcuts">
+        <a href="#archive">In a hurry?</a>
+        <a class="top-cta" href="#raven">Send a raven</a>
+      </nav>
+    </header>
+
+    <div class="world" aria-hidden="true">
+      <canvas id="realm"></canvas>
+      <div id="labels" class="labels"></div>
+    </div>
+
+    <main>
+      <div class="journey" id="journey">
+        <section class="stop stop-arrival" id="arrival" data-name="The great hall" aria-labelledby="h-arrival">
+          <div class="stop-body">
+            <h1 id="h-arrival" class="hero-title">Vivek Maheshwari</h1>
+            <p class="hero-lead">I build AI that has to be right: cited answers, checked evidence, and an honest “I don’t know”.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#govresolve">Begin the journey</a>
+              <a class="btn btn-quiet" href="#archive">In a hurry?</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="stop" id="govresolve" data-name="House I of VI" aria-labelledby="h-gov">
+          <article class="panel" data-house="govresolve">
+            <h2 id="h-gov">House GovResolve</h2>
+            <p class="words">Word for word</p>
+            <p class="project">GovResolve-AI answers questions on Gujarat government orders, quotes them word for word, and flags later amendments.</p>
+            <figure class="shot"><img src="/work/govresolve.webp" width="800" height="509" loading="lazy" alt="GovResolve-AI answering a Gujlish question with the cited resolution page highlighted" /></figure>
+            <ul class="facts">
+              <li>SFIC 2026 Grand Finale finalist</li>
+              <li>366 resolutions indexed, 656 passing tests</li>
+            </ul>
+            <p class="stack">Python, hybrid RAG, Ollama, Tesseract OCR, React</p>
+            <div class="links"><a href="https://github.com/Vivek-Maheshwari-07/GovResolve-AI">Read the code</a></div>
+          </article>
+        </section>
+
+        <section class="stop" id="provenance" data-name="House II of VI" aria-labelledby="h-prov">
+          <article class="panel" data-house="provenance">
+            <h2 id="h-prov">House Provenance</h2>
+            <p class="words">What is ours stays ours</p>
+            <p class="project">Provenance proves an image is yours even after it has been cropped, filtered or sent through WhatsApp.</p>
+            <figure class="shot"><img src="/work/provenance.webp" width="1200" height="750" loading="lazy" alt="Provenance landing page showing a registered original matched to a suspected copy" /></figure>
+            <ul class="facts">
+              <li>151 of 160 real copies proven in a sealed blind test</li>
+              <li>0 of 2,000 unrelated photos wrongly claimed</li>
+            </ul>
+            <p class="stack">FastAPI, CLIP, DINOv2, SIFT, React, MongoDB</p>
+            <div class="links">
+              <a href="https://cs-26052-project-1-digital-asset-pr.vercel.app">Open it live</a>
+              <a href="https://github.com/Vivek-Maheshwari-07/CS26052_Project_1_Digital_Asset_Protection">Read the code</a>
+            </div>
+          </article>
+        </section>
+
+        <section class="stop" id="pharmsignals" data-name="House III of VI" aria-labelledby="h-pharm">
+          <article class="panel" data-house="pharmsignals">
+            <h2 id="h-pharm">House PharmSignals</h2>
+            <p class="words">We see the harm first</p>
+            <p class="project">PharmSignals finds drug-safety signals in openFDA reports and checks regulatory dossiers for missing sections.</p>
+            <figure class="shot"><img src="/work/pharmsignals.webp" width="1200" height="570" loading="lazy" alt="PharmSignals dashboard with confirmed safety signals and an adverse event bubble chart" /></figure>
+            <ul class="facts">
+              <li>Team lead at IBM Bobathon 2026</li>
+              <li>Its backtest flags the Vioxx signal 242 days early</li>
+            </ul>
+            <p class="stack">Python, scikit-learn, openFDA, Gemini</p>
+            <div class="links">
+              <a href="https://pharmsignals.vercel.app">Open it live</a>
+              <a href="https://github.com/Vivek-Maheshwari-07/bob-ai-hackathon--DemonSlayer">Read the code</a>
+            </div>
+          </article>
+        </section>
+
+        <section class="stop" id="sovereign" data-name="House IV of VI" aria-labelledby="h-sov">
+          <article class="panel" data-house="sovereign">
+            <h2 id="h-sov">House Sovereign</h2>
+            <p class="words">Nothing leaves the walls</p>
+            <p class="project">Sovereign AI Workbench is an offline AI agent for confidential plant engineering work. Nothing leaves the machine.</p>
+            <figure class="shot"><img src="/work/sovereign.webp" width="1200" height="675" loading="lazy" alt="Sovereign AI Workbench running its offline proof script beside the agent code" /></figure>
+            <ul class="facts">
+              <li>Built for Smart India Hackathon 2026</li>
+              <li>Routes each task to the right local model</li>
+            </ul>
+            <p class="stack">Python, Ollama, ChromaDB, Docker, Streamlit</p>
+            <div class="links"><a href="https://github.com/Vivek-Maheshwari-07/SIH_2026_sovereign-workbench">Read the code</a></div>
+          </article>
+        </section>
+
+        <section class="stop" id="intervue" data-name="House V of VI" aria-labelledby="h-int">
+          <article class="panel" data-house="intervue">
+            <h2 id="h-int">House Intervue</h2>
+            <p class="words">Every answer is weighed</p>
+            <p class="project">Intervue AI is a technical interviewer that raises or lowers the difficulty after every answer.</p>
+            <figure class="shot"><img src="/work/intervue.webp" width="1200" height="750" loading="lazy" alt="Intervue AI candidate roster, ready to start an adaptive interview" /></figure>
+            <ul class="facts">
+              <li>Questions grounded in a curriculum with RAG</li>
+              <li>Ends with strengths, gaps and next steps</li>
+            </ul>
+            <p class="stack">FastAPI, ChromaDB, Qwen3 on Ollama, React 19</p>
+            <div class="links">
+              <a href="https://intervue-ai-phi-vert.vercel.app">Open it live</a>
+              <a href="https://github.com/Vivek-Maheshwari-07/intervue-ai">Read the code</a>
+            </div>
+          </article>
+        </section>
+
+        <section class="stop" id="erp" data-name="House VI of VI" aria-labelledby="h-erp">
+          <article class="panel" data-house="erp">
+            <h2 id="h-erp">House Hari Krupa</h2>
+            <p class="words">The ledger never lies</p>
+            <p class="project">Hari Krupa ERP runs inventory, orders, GST billing and payroll for an engineering business.</p>
+            <ul class="facts">
+              <li>Separate access for staff and owners</li>
+              <li>Email OTPs and order confirmations</li>
+            </ul>
+            <p class="stack">React, Node, Express, MySQL</p>
+            <div class="links"><a href="https://github.com/Vivek-Maheshwari-07/Engineering-Business-System">Read the code</a></div>
+          </article>
+        </section>
+
+        <section class="stop" id="trials" data-name="The Trials" aria-labelledby="h-trials">
+          <article class="panel">
+            <h2 id="h-trials">The Trials</h2>
+            <p class="project">Hackathons I have ridden to.</p>
+            <table class="ledger">
+              <caption class="visually-hidden">Hackathon results</caption>
+              <colgroup><col class="c-event" /><col class="c-result" /><col /></colgroup>
+              <thead><tr><th scope="col">Event</th><th scope="col">Result</th><th scope="col">Built</th></tr></thead>
+              <tbody>
+                <tr><td>SFIC 2026</td><td>Grand Finale finalist</td><td>GovResolve-AI</td></tr>
+                <tr><td>Odoo Hackathon 2026</td><td>Finalist</td><td>AssetFlow</td></tr>
+                <tr><td>IBM Bobathon 2026</td><td>Team lead</td><td>PharmSignals</td></tr>
+                <tr><td>Smart India Hackathon 2026</td><td>Entry, ISRO and plant tracks</td><td>Sovereign AI Workbench, SatQuery AI</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </section>
+
+        <section class="stop stop-last" id="raven" data-name="The Rookery" aria-labelledby="h-raven">
+          <article class="panel">
+            <h2 id="h-raven">Send a raven</h2>
+            <p class="project">Third-year CSE at CSPIT, CHARUSAT, open to AI/ML and full-stack internships.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="mailto:vivekmaheshwari115@gmail.com">vivekmaheshwari115@gmail.com</a>
+              <a class="btn btn-quiet" href="https://www.linkedin.com/in/vivek-maheshwari-6373503b4/">LinkedIn</a>
+              <a class="btn btn-quiet" href="https://github.com/Vivek-Maheshwari-07">GitHub</a>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <section class="band" id="archive" aria-labelledby="h-archive">
+        <div class="container">
+          <div class="band-head">
+            <h2 id="h-archive" class="band-title">Every project, in short</h2>
+            <p class="band-lead">The whole realm on one board, for when there is no time to ride.</p>
+          </div>
+          <ul class="board">
+            <li class="card">
+              <img src="/work/govresolve.webp" width="800" height="509" loading="lazy" alt="GovResolve-AI answering a question with the cited page highlighted" />
+              <h3><a href="#govresolve">GovResolve-AI</a></h3>
+              <p class="card-line">Cited answers on Gujarat government orders.</p>
+              <p class="card-fact">SFIC 2026 Grand Finale finalist</p>
+            </li>
+            <li class="card">
+              <img src="/work/provenance.webp" width="1200" height="750" loading="lazy" alt="Provenance matching a registered original to a suspected copy" />
+              <h3><a href="#provenance">Provenance</a></h3>
+              <p class="card-line">Proves an image is yours after cropping and filters.</p>
+              <p class="card-fact">151 of 160 real copies proven in a sealed blind test</p>
+            </li>
+            <li class="card">
+              <h3><a href="https://github.com/Vivek-Maheshwari-07/Gayatri_Handicraft">Gayatri Handicraft</a></h3>
+              <p class="card-line">Offline Flutter ledger for a handicraft shop.</p>
+              <p class="card-fact">162 tests</p>
+            </li>
+            <li class="card">
+              <img src="/work/pharmsignals.webp" width="1200" height="570" loading="lazy" alt="PharmSignals dashboard with confirmed safety signals" />
+              <h3><a href="#pharmsignals">PharmSignals</a></h3>
+              <p class="card-line">Drug-safety signals from openFDA reports.</p>
+              <p class="card-fact">Its backtest flags the Vioxx signal 242 days early</p>
+            </li>
+            <li class="card">
+              <h3><a href="https://github.com/Vivek-Maheshwari-07/odoo-hackathon-2026">AssetFlow</a></h3>
+              <p class="card-line">Asset tracking and shared booking, with roles.</p>
+              <p class="card-fact">Finalist, Odoo Hackathon 2026</p>
+            </li>
+            <li class="card">
+              <img src="/work/sovereign.webp" width="1200" height="675" loading="lazy" alt="Sovereign AI Workbench running its offline proof script" />
+              <h3><a href="#sovereign">Sovereign AI Workbench</a></h3>
+              <p class="card-line">An offline agent for confidential plant work.</p>
+              <p class="card-fact">Built for Smart India Hackathon 2026</p>
+            </li>
+            <li class="card">
+              <img src="/work/intervue.webp" width="1200" height="750" loading="lazy" alt="Intervue AI candidate roster, ready to start an interview" />
+              <h3><a href="#intervue">Intervue AI</a></h3>
+              <p class="card-line">An interviewer that adapts after every answer.</p>
+              <p class="card-fact">Ends with strengths, gaps and next steps</p>
+            </li>
+            <li class="card" data-house="erp">
+              <h3><a href="#erp">Hari Krupa ERP</a></h3>
+              <p class="card-line">Inventory, GST billing and payroll for a business.</p>
+              <p class="card-fact">Separate access for staff and owners</p>
+            </li>
+            <li class="card">
+              <h3><a href="https://github.com/Vivek-Maheshwari-07/Demon_Slayer-VIvek">Episteme</a></h3>
+              <p class="card-line">A research assistant with citation-aware answers.</p>
+            </li>
+            <li class="card">
+              <h3><a href="https://apna-seher.vercel.app">Apna Seher</a></h3>
+              <p class="card-line">Find hospitals and public services in your city.</p>
+            </li>
+            <li class="card">
+              <h3><a href="https://github.com/Vivek-Maheshwari-07/dayflow-hrms">DayFlow HRMS</a></h3>
+              <p class="card-line">Attendance, leave and payroll dashboards.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band" id="armoury" aria-labelledby="h-armoury">
+        <div class="container split">
+          <div>
+            <h2 id="h-armoury" class="band-title">The armoury</h2>
+            <p class="band-lead">NPTEL Database Management Systems, IIT Kharagpur, 2026.</p>
+          </div>
+          <dl class="armoury">
+            <div><dt>Languages</dt><dd>Python, C++, Java, TypeScript, Dart, SQL</dd></div>
+            <div><dt>AI and ML</dt><dd>RAG, ChromaDB, Ollama, scikit-learn, OCR</dd></div>
+            <div><dt>Apps</dt><dd>React, FastAPI, Node, Express, Flutter</dd></div>
+            <div><dt>Data and infra</dt><dd>MySQL, MongoDB, SQLite, Docker</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <aside class="hud" id="hud" aria-label="Journey">
+      <div class="route">
+        <p class="route-name" id="route-name" aria-live="polite">The great hall</p>
+        <svg class="route-map" id="route-map" viewBox="0 0 100 100" role="group" aria-label="Stops on the route"></svg>
+      </div>
+      <a class="next" id="next" href="#govresolve">Next: House GovResolve</a>
+    </aside>
+
+    <footer class="foot">
+      <div class="container foot-row">
+        <p>Vivek Maheshwari, Gujarat, 2027</p>
+        <p>The land is drawn live with three.js and scrolled with Lenis, both MIT. Type: Texturina and Alegreya, SIL Open Font License.</p>
+      </div>
+    </footer>
+  </body>
+</html>

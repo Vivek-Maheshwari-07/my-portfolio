@@ -1,0 +1,106 @@
+/* Hallmark · shape: one full-screen land with a small control panel · genre: atmospheric · theme: custom · job: judge the look of the land · idea: "the real northern land, before any castle is placed" · vibe: "snowy north, morning to blue hour"
+ * scope: app · tool page for phase 2a, not part of the site · uses the site's tokens · v2.0.0 */
+/* Critique: the land is the whole screen; the panel stays small, dark and quiet so it never competes with it */
+@import url("../tokens.css");
+@import url("../base.css");
+@import "@fontsource-variable/alegreya";
+@import "@fontsource-variable/texturina";
+
+:root {
+  --hud-bg: oklch(18% 0.012 250 / 0.88);
+  --hud-ink: oklch(94% 0.01 240);
+  --hud-muted: oklch(78% 0.02 240);
+  --hud-rule: oklch(45% 0.02 240);
+
+  /* House colours: the field and the charge of each sigil; the 3D banners read these too */
+  --house-arrival-field: oklch(26% 0.02 250);
+  --house-arrival-charge: oklch(93% 0.02 240);
+  --house-govresolve-field: oklch(36% 0.08 252);
+  --house-govresolve-charge: oklch(92% 0.025 85);
+  --house-provenance-field: oklch(35% 0.12 22);
+  --house-provenance-charge: oklch(80% 0.13 80);
+  --house-pharmsignals-field: oklch(38% 0.07 158);
+  --house-pharmsignals-charge: oklch(89% 0.01 240);
+  --house-sovereign-field: oklch(31% 0.012 250);
+  --house-sovereign-charge: oklch(96% 0.005 250);
+  --house-intervue-field: oklch(71% 0.13 76);
+  --house-intervue-charge: oklch(23% 0.02 60);
+  --house-erp-field: oklch(50% 0.14 44);
+  --house-erp-charge: oklch(24% 0.012 60);
+}
+
+html, body { height: 100%; }
+body { margin: 0; background: var(--color-night); color: var(--hud-ink); }
+
+#land { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.status {
+  position: fixed; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--space-lg);
+  font-family: var(--font-display); font-size: var(--text-xl); color: var(--hud-ink); text-align: center;
+  background: var(--color-night);
+}
+.status:empty { display: none; }
+
+.hud {
+  position: fixed; left: var(--space-md); bottom: var(--space-md); width: min(400px, calc(100% - 2 * var(--space-md)));
+  background: var(--hud-bg); border: 1px solid var(--hud-rule); border-radius: 4px;
+  padding: var(--space-md); display: grid; gap: var(--space-sm);
+}
+.hud h1 { font-size: var(--text-lg); font-weight: 600; color: var(--hud-ink); }
+.hud-note { font-size: var(--text-sm); color: var(--hud-muted); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+
+.hud button {
+  min-height: 44px; padding: 0 var(--space-sm); border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--hud-rule); background: transparent; color: var(--hud-ink); font-weight: 600;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.hud button:hover { border-color: var(--hud-ink); }
+.hud button:active { transform: translateY(1px); }
+.hud button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.houses { gap: var(--space-2xs); }
+.hud .house-btn { width: 44px; min-height: 44px; padding: var(--space-2xs); display: grid; place-items: center; }
+.house-btn .sigil { width: 32px; height: 32px; display: block; }
+.hud .house-btn[aria-pressed="true"] { background: transparent; border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
+
+/* labels that ride above each castle on the land */
+.labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.house-label {
+  position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer;
+  display: inline-flex; align-items: center; gap: var(--space-2xs);
+  margin: 0; padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-2xs); min-height: 32px;
+  translate: -50% calc(-100% - 10px);
+  background: var(--hud-bg); color: var(--hud-ink); border: 1px solid var(--hud-rule); border-radius: 4px;
+  font-size: var(--text-sm); font-weight: 600; white-space: nowrap;
+  transition: opacity var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.house-label::after {
+  content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 10px; background: var(--hud-rule);
+}
+.house-label .sigil { width: 24px; height: 24px; display: block; flex: none; }
+.house-label:hover { border-color: var(--hud-ink); }
+.house-label:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.house-label.is-hidden { opacity: 0; pointer-events: none; }
+
+.hud button[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.hud button:focus-visible, .time input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.time { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--hud-muted); }
+.time strong { color: var(--hud-ink); font-weight: 600; }
+.time input { width: 100%; accent-color: var(--color-accent); min-height: 32px; }
+
+.stats { font-size: var(--text-xs); color: var(--hud-muted); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .house-label { transition: none; }
+}
+
+@media (max-width: 40rem) {
+  .house-label span { display: none; }
+  .house-label { padding: var(--space-2xs); }
+  .hud [role="group"][aria-label="View"] button { font-size: var(--text-sm); padding: 0 var(--space-xs); }
+  .hud h1 { font-size: var(--text-md); }
+  .hud { left: var(--space-xs); right: var(--space-xs); bottom: var(--space-xs); width: auto; padding: var(--space-sm); }
+  .hud-note { display: none; }
+}

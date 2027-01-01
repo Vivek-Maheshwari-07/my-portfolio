@@ -1,0 +1,600 @@
+/* Hallmark · shape: an atlas that opens, nine folios that turn over a live 3D island, a climb back up, then a pinned board · genre: atmospheric · theme: custom · job: hire · idea: "the atlas of the north: the island first, then each House as a folio, then every project pinned" · vibe: "bright paper, deep iron-gall ink, snow, a vivid crimson stroke"
+ * paper: oklch(96.5% 0.014 85) · accent: oklch(52% 0.21 27) · display: UnifrakturMaguntia · body: Source Serif 4 · hero: the whole island from high above, the name on a folio beside it · nav: wordmark left, two ink buttons · footer: one quiet line · imagery: ink engravings drawn from the 3D castles, and real screenshots pinned on a white board in masonry · signature: each House's note flying out of its castle on the map onto the board
+ * axes: light/ancient/warm · posture: paper folios over the live land, ink and one red · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E5 S5 R4 V5 · weakest: R, the small projects on the board are words only, there are no pictures of them yet · motion: cover, page turns, seals, numerals, banked flights, bloom and embers, the flight to the board, the pin closeup, all off under reduced motion */
+/* Hallmark · waive 44c · the canvas behind the hero is the whole island, drawn live and filling the screen · the folio sits beside it on purpose */
+/* Hallmark · waive 71 · on a board note the title sits under its picture as its caption · a note is one object, picture and title read together */
+/* Hallmark · waive 37 · tokens.css still names v1's Texturina and Alegreya, which v2 overrides and never loads · v2 ships two families, UnifrakturMaguntia and Source Serif 4 */
+/* Hallmark · waive 79 · below the opening folio is the island itself, live, filling the screen · the space is the map, not an empty band */
+/* Hallmark · waive 26b · no control on the page is ever disabled · the controls are links and three filter toggles that are always usable */
+/* Hallmark · waive 39b · the tall buttons are the pictures on the board, each opening its pin up close · a pin is the picture, as on any board of pins */
+/* Hallmark · waive 77 · the ledger is four real rows in a table, set beside its heading · inventing more results would break 46a */
+@import url("../tokens.css");
+@import url("../base.css");
+@import "@fontsource/unifrakturmaguntia";
+@import "@fontsource-variable/source-serif-4";
+@import "@fontsource-variable/source-serif-4/standard-italic.css";
+@import "lenis/dist/lenis.css";
+
+:root {
+  --paper: oklch(96.5% 0.014 85);
+  --paper-2: oklch(93.5% 0.02 84);
+  --paper-deep: oklch(88% 0.028 82);
+  --ink: oklch(17% 0.022 45);
+  --ink-2: oklch(27% 0.03 40);
+  --ink-muted: oklch(41% 0.025 50);
+  --red: oklch(52% 0.21 27);
+  --red-hot: oklch(58% 0.22 28);
+  --red-soft: oklch(52% 0.21 27 / 0.1);
+  --red-card: oklch(48% 0.2 27);
+  --red-glow: oklch(70% 0.17 32);
+  --red-deep: oklch(42% 0.18 26);
+  --rule: oklch(25% 0.02 50 / 0.45);
+  --lift: oklch(18% 0.02 50 / 0.26);
+  --tape: oklch(95% 0.02 90 / 0.62);
+  --focus-ink: oklch(45% 0.16 255);
+  --night: oklch(14% 0.012 60);
+  --veil: oklch(97% 0.012 85 / 0.86);
+  --cloud: oklch(95% 0.01 240 / 0.96);
+  --wax: oklch(47% 0.19 26);
+  --wax-dark: oklch(33% 0.13 25);
+  --glare: oklch(100% 0 0 / 0.22);
+  --white: oklch(99.2% 0.004 85);
+  --shade: oklch(12% 0.02 50 / 0.55);
+  --pin-r: 18px;
+  --paper-veil: oklch(96.5% 0.014 85 / 0.5);
+  --burn: oklch(38% 0.07 60 / 0.42);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.16 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M4 11 C 80 5, 170 4, 240 6 S 360 9, 396 4' fill='none' stroke='%23c8261c' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M30 13 C 120 9, 250 8, 330 10' fill='none' stroke='%23c8261c' stroke-width='1.6' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E");
+
+  --font-black: "UnifrakturMaguntia", ui-serif, serif;
+  --font-display: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  --font-body: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-accent: var(--red);
+  --color-focus: var(--focus-ink);
+
+  --nav-h: 76px;
+  --edge: max(var(--gutter), calc((100% - var(--container)) / 2));
+  --folio-w: min(44rem, 60vw);
+  --text-name: clamp(2.8rem, 4.2vw + 1rem, 5.2rem);
+  --text-house: clamp(2rem, 1.5vw + 1.1rem, 3rem);
+
+  /* House colours, the same as v1: the banners in the 3D land read these too */
+  --house-arrival-field: oklch(26% 0.02 250);
+  --house-arrival-charge: oklch(93% 0.02 240);
+  --house-govresolve-field: oklch(36% 0.08 252);
+  --house-govresolve-charge: oklch(92% 0.025 85);
+  --house-provenance-field: oklch(35% 0.12 22);
+  --house-provenance-charge: oklch(80% 0.13 80);
+  --house-pharmsignals-field: oklch(38% 0.07 158);
+  --house-pharmsignals-charge: oklch(89% 0.01 240);
+  --house-sovereign-field: oklch(31% 0.012 250);
+  --house-sovereign-charge: oklch(96% 0.005 250);
+  --house-intervue-field: oklch(71% 0.13 76);
+  --house-intervue-charge: oklch(23% 0.02 60);
+  --house-erp-field: oklch(50% 0.14 44);
+  --house-erp-charge: oklch(24% 0.012 60);
+}
+
+html { scroll-padding-top: 0; }
+body { background: var(--paper); color: var(--ink); font-size: 1.0625rem; }
+
+.skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-toast); background: var(--ink); color: var(--paper); padding: var(--space-xs) var(--space-md); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* ---------- ink buttons: a boxed rule, pressed like a stamp ---------- */
+.ink-btn {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0 var(--space-lg);
+  background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 700; font-size: var(--text-md); white-space: nowrap;
+  border: 2px solid var(--ink); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--ink);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.ink-btn:hover { background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 3px var(--paper); }
+.ink-btn:active { transform: translateY(1px); }
+.ink-btn:focus-visible { outline: 3px solid var(--focus-ink); outline-offset: 3px; }
+.ink-btn-red { background: var(--red); color: var(--white); border-color: var(--red-deep); box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 3px var(--white); }
+.ink-btn-red:hover { background: var(--red-deep); color: var(--white); box-shadow: inset 0 0 0 2px var(--red-deep), inset 0 0 0 3px var(--white); }
+.ink-btn-small { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+
+/* ---------- the top bar ---------- */
+.top {
+  position: fixed; inset: 0 0 auto 0; z-index: var(--z-sticky-nav); height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-inline: var(--edge);
+}
+.wordmark { font-family: var(--font-black); font-size: var(--text-2xl); color: var(--ink); text-decoration: none; padding: 0.2em 0.5em; background: var(--veil); }
+.wordmark:focus-visible { outline: 3px solid var(--focus-ink); outline-offset: 2px; }
+.top nav { display: flex; gap: var(--space-sm); }
+
+/* ---------- the land behind everything ---------- */
+.world { position: fixed; inset: 0; z-index: 0; background: var(--night); }
+#realm { width: 100%; height: 100%; display: block; }
+.no-webgl .world, html:not(.js) .world { background: url("/poster.jpg") 70% 40% / cover no-repeat var(--night); }
+.no-webgl #realm { display: none; }
+
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.house-label {
+  position: absolute; left: 0; top: 0; pointer-events: auto; text-decoration: none;
+  display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 32px;
+  padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-2xs); translate: -50% calc(-100% - 10px);
+  background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-bottom: 3px solid var(--red); font-size: var(--text-sm); font-weight: 700; white-space: nowrap;
+  box-shadow: 0 2px 0 var(--lift);
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+.house-label::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 10px; background: var(--red); }
+.house-label .sigil { width: 22px; height: 22px; display: block; flex: none; }
+.house-label:hover { background: var(--paper-2); }
+.house-label.is-hidden, .house-label.is-flown { opacity: 0; pointer-events: none; }
+
+/* ---------- the loader: paper and ink, the real progress ---------- */
+.cover { display: none; }
+/* the atlas cover: two boards that swing open on their outer hinges once the map is inked */
+.js .cover { display: block; position: fixed; inset: 0; z-index: var(--z-toast); perspective: 1800px; transition: visibility 0s linear 1.5s; }
+.cover-leaf {
+  position: absolute; top: 0; bottom: 0; width: 50.5%; background: var(--grain), linear-gradient(90deg, var(--paper-2), var(--paper));
+  transition: transform 1.4s cubic-bezier(0.7, 0, 0.2, 1), opacity 1.4s var(--ease-out);
+}
+.cover-leaf-l { left: 0; transform-origin: left center; border-right: 1px solid var(--rule); box-shadow: inset -30px 0 40px -30px var(--lift); }
+.cover-leaf-r { right: 0; transform-origin: right center; background: var(--grain), linear-gradient(270deg, var(--paper-2), var(--paper)); box-shadow: inset 30px 0 40px -30px var(--lift); }
+.cover-face {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-sm); text-align: center;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.is-loaded .cover { visibility: hidden; }
+.is-loaded .cover-face { opacity: 0; }
+.is-loaded .cover-leaf-l { transform: rotateY(-100deg); opacity: 0.4; }
+.is-loaded .cover-leaf-r { transform: rotateY(100deg); opacity: 0.4; }
+.is-repeat .cover-leaf { transition-duration: 0.7s; }
+
+/* thick cloud over the island on arrival, parting as the camera sinks through it */
+.mist { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.mist i {
+  position: absolute; width: 90vmax; height: 60vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--cloud), transparent); opacity: 0.95;
+  transition: transform 3.4s cubic-bezier(0.3, 0, 0.1, 1) 0.5s, opacity 3s var(--ease-out) 0.7s;
+}
+.mist i:nth-child(1) { left: -30vmax; top: -10vmax; }
+.mist i:nth-child(2) { right: -35vmax; top: 10vmax; }
+.mist i:nth-child(3) { left: 10vmax; bottom: -30vmax; }
+.is-loaded .mist i { opacity: 0; }
+.is-loaded .mist i:nth-child(1) { transform: translate(-40vmax, -10vmax) scale(1.4); }
+.is-loaded .mist i:nth-child(2) { transform: translate(40vmax, -5vmax) scale(1.4); }
+.is-loaded .mist i:nth-child(3) { transform: translate(0, 40vmax) scale(1.4); }
+.is-repeat .mist, html:not(.js) .mist, .no-webgl .mist { display: none; }
+.loader-title { font-family: var(--font-black); font-size: var(--text-display-s); color: var(--ink); }
+.loader-text { font-style: italic; color: var(--ink-2); font-size: var(--text-lg); }
+.loader-pct { color: var(--red); font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; margin-left: var(--space-2xs); }
+/* the name inks in from left to right as the cover opens, red stroke and all */
+.js .name-black { clip-path: inset(0 100% 0 0); }
+.is-loaded .name-black { clip-path: inset(-10% -60% -20% -10%); transition: clip-path 1.6s cubic-bezier(0.6, 0, 0.2, 1) 0.9s; }
+.is-repeat .name-black { transition-delay: 0.3s; }
+
+/* ---------- the journey: a folio rests at each stop while the camera does ---------- */
+main { position: relative; z-index: var(--z-raised); pointer-events: none; }
+main > section { pointer-events: auto; }
+.journey { pointer-events: none; }
+.journey a, .journey .folio { pointer-events: auto; }
+.stop { min-height: 180svh; padding: calc(var(--nav-h) + var(--space-sm)) var(--edge) 0; }
+.stop-island { min-height: 170svh; }
+.stop-last { min-height: 150svh; }
+.folio { position: sticky; top: calc(var(--nav-h) + var(--space-sm)); }
+/* each folio is a page hinged on its left edge; main.ts turns it with the journey */
+.journey { perspective: 1600px; }
+.folio, .ascent-card { transform: perspective(1600px) rotateX(var(--lean-x, 0deg)) rotateY(calc(var(--turn, 0deg) + var(--lean-y, 0deg))); transform-origin: left center; opacity: var(--fade, 1); backface-visibility: hidden; }
+.is-turned { visibility: hidden; }
+
+/* the wax seal, stamped on arrival */
+.seal {
+  position: absolute; right: -22px; top: -22px; width: 74px; height: 74px; z-index: 2; pointer-events: none;
+  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 38% 34%, var(--red), var(--wax) 55%, var(--wax-dark));
+  box-shadow: 0 3px 0 var(--wax-dark), 0 8px 14px -6px var(--lift);
+  display: grid; place-items: center; transform: rotate(-8deg);
+}
+.js .seal { opacity: 0; transform: scale(1.9) rotate(-24deg); }
+.seal .sigil { width: 44px; height: 44px; filter: grayscale(1) brightness(0.55) contrast(1.2); mix-blend-mode: multiply; opacity: 0.8; }
+.js .is-arrived .seal { opacity: 1; transform: scale(1) rotate(-8deg); transition: transform 0.42s cubic-bezier(0.5, 1.8, 0.4, 1) 0.35s, opacity 0.12s linear 0.35s; }
+
+/* the plate develops: the ink wipes in once you are there */
+.js .plate img { clip-path: inset(0 0 100% 0); }
+.is-arrived .plate img { clip-path: inset(0 0 0 0); transition: clip-path 1.2s cubic-bezier(0.6, 0, 0.2, 1) 0.5s; }
+
+/* the ascent: one line over the centred island */
+.stop-ascent { display: grid; justify-items: center; align-items: start; }
+.ascent-card {
+  position: sticky; top: calc(var(--nav-h) + var(--space-lg)); transform-origin: center top; text-align: center;
+  display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--space-xl); background: var(--grain), var(--paper); border: 1px solid var(--rule);
+  box-shadow: 0 14px 30px -18px var(--lift);
+}
+.ascent-title { font-family: var(--font-black); font-size: clamp(2rem, 2vw + 1rem, 3rem); line-height: 1.05; }
+.ascent-line { font-style: italic; color: var(--ink-2); }
+
+.folio {
+  width: min(100%, var(--folio-w)); padding: var(--space-md) var(--space-xl) var(--space-lg);
+  background: var(--grain), linear-gradient(170deg, var(--paper), var(--paper-2));
+  color: var(--ink); border: 1px solid var(--rule); border-top: 4px solid var(--red);
+  box-shadow: 0 1px 0 var(--paper-deep), 0 24px 50px -22px var(--lift);
+}
+.folio-hero { width: min(100%, 640px); }
+/* the opening folio is a masthead: the name itself in blackletter over a double rule, struck through with red ink below */
+.folio-head-hero { display: block; text-align: left; padding-bottom: var(--space-md); }
+.name-black {
+  font-family: var(--font-black); font-weight: 400; font-size: clamp(2.5rem, 3.2vw + 1rem, 4.8rem); line-height: 1.05; letter-spacing: 0; color: var(--ink); overflow-wrap: normal; text-wrap: balance;
+  padding-bottom: var(--space-md); background: var(--stroke) left bottom / min(100%, 24rem) 16px no-repeat;
+}
+.name-black:focus { outline: none; }
+.folio-hero .line { font-size: var(--text-xl); max-width: 30ch; }
+/* the opening folio rests near the middle of the screen, beside the island */
+.stop-island { --rest: max(calc(var(--nav-h) + var(--space-sm)), calc(50svh - 11rem)); padding-top: var(--rest); }
+.stop-island .folio { top: var(--rest); }
+.folio-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: var(--space-md); padding-bottom: var(--space-xs); border-bottom: 3px double var(--ink); }
+.folio-head > span { font-size: var(--text-sm); color: var(--red-deep); font-weight: 700; padding-bottom: var(--space-2xs); border-bottom: 1px solid var(--rule); }
+.folio-head > span:last-child { text-align: right; }
+.folio-title { font-family: var(--font-black); font-size: clamp(1.9rem, 1.6vw + 1rem, 2.6rem); line-height: 1; color: var(--ink); }
+.folio-sub { display: flex; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; padding-block: var(--space-xs); border-bottom: 1px solid var(--rule); font-style: italic; color: var(--ink-2); font-size: var(--text-sm); }
+.folio-sub .words { color: var(--red); font-weight: 700; }
+
+.name {
+  margin-top: var(--space-lg); font-family: var(--font-display); font-weight: 800; font-size: var(--text-name); line-height: 0.98; letter-spacing: -0.025em; color: var(--ink);
+  padding-bottom: var(--space-sm); background: var(--stroke) left bottom / min(100%, 20rem) 14px no-repeat;
+}
+.name-house { font-size: var(--text-house); margin-top: var(--space-sm); }
+.name:focus { outline: none; }
+.line { margin-top: var(--space-md); font-style: italic; font-size: var(--text-lead); line-height: 1.4; color: var(--ink-2); max-width: 34ch; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+
+.folio-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: var(--space-xl); align-items: start; }
+.folio-sigil { width: 48px; height: 48px; margin-top: var(--space-md); }
+.facts { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; gap: var(--space-2xs); }
+.facts li { padding-left: var(--space-lg); position: relative; font-weight: 700; }
+.facts li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 12px; height: 2px; background: var(--red); }
+.stack { margin-top: var(--space-sm); color: var(--ink-muted); font-size: var(--text-sm); }
+
+/* an engraved plate, taped to the folio */
+.plate { margin: var(--space-2xl) 0 0; position: relative; rotate: 1.6deg; }
+.plate img { width: 100%; height: auto; border: 1px solid var(--rule); box-shadow: 0 10px 22px -10px var(--lift); }
+.plate::before { content: ""; position: absolute; top: calc(var(--space-sm) * -1); left: 32%; width: 34%; height: 26px; background: var(--tape); rotate: -3deg; box-shadow: 0 1px 2px var(--lift); z-index: 1; }
+.plate figcaption { margin-top: var(--space-xs); font-style: italic; font-size: var(--text-sm); color: var(--ink-muted); }
+
+.ledger { width: 100%; border-collapse: collapse; margin-top: var(--space-lg); }
+.ledger col.c-event { width: 32%; } .ledger col.c-result { width: 32%; }
+.ledger th { text-align: left; font-weight: 700; padding: 0 var(--space-sm) var(--space-xs) 0; border-bottom: 3px double var(--ink); }
+.ledger td { padding: var(--space-sm) var(--space-sm) var(--space-sm) 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-2); }
+.ledger td:first-child { font-weight: 700; color: var(--ink); }
+
+/* ---------- the route: a line of numerals along the foot of the map, the current one named in red ---------- */
+.hud {
+  position: fixed; right: var(--edge); bottom: var(--space-lg); z-index: var(--z-sticky);
+  display: flex; align-items: stretch; gap: var(--space-sm);
+  transition: opacity var(--dur-short) var(--ease-out), visibility var(--dur-short);
+}
+.hud.is-away { opacity: 0; visibility: hidden; }
+.route { list-style: none; margin: 0; padding: 0 var(--space-2xs); display: flex; align-items: stretch; background: var(--grain), var(--paper); border: 2px solid var(--ink); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--ink); }
+.route a { display: flex; align-items: center; gap: var(--space-2xs); height: 100%; min-height: 46px; min-width: 34px; justify-content: center; padding: 0 var(--space-xs); color: var(--ink-muted); text-decoration: none; font-size: var(--text-sm); position: relative; }
+.route a:hover { color: var(--ink); }
+.route a:focus-visible { outline: 2px solid var(--focus-ink); outline-offset: -4px; }
+.route-num { font-variant-numeric: tabular-nums; font-weight: 700; }
+.route-name { display: none; font-weight: 700; white-space: nowrap; }
+.route a.is-past { color: var(--ink-2); }
+.route a.is-here { color: var(--red); }
+.route a.is-here .route-name { display: inline; }
+.route a.is-here::after { content: ""; position: absolute; left: var(--space-xs); right: var(--space-xs); bottom: 6px; height: 2px; background: var(--red); }
+.next { justify-content: center; }
+
+/* ---------- the board: a white wall of pins, masonry in reading order ---------- */
+.board-band { position: relative; background: var(--white); padding-block: var(--space-2xl) var(--section-gap-s); scroll-margin-top: 0; border-top: 4px solid var(--red); }
+.board-head { text-align: center; margin-bottom: var(--space-lg); }
+.board-title { font-family: var(--font-black); font-weight: 400; font-size: clamp(3rem, 5vw + 1rem, 6rem); line-height: 1; color: var(--ink); padding-bottom: var(--space-sm); background: var(--stroke) center bottom / min(70%, 22rem) 16px no-repeat; }
+.board-line { margin-top: var(--space-sm); font-style: italic; font-size: var(--text-lg); color: var(--ink-2); }
+
+/* the filters stay with you down the board, as round chips */
+.filters {
+  position: sticky; top: calc(var(--nav-h) - 1px); z-index: 4; display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-xs);
+  padding-block: var(--space-sm); margin-bottom: var(--space-lg); background: var(--white);
+}
+.chip {
+  min-height: 44px; padding: 0 var(--space-lg); font: inherit; font-weight: 700; color: var(--ink); background: var(--paper-2); cursor: pointer;
+  border: 0; border-radius: 999px; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.chip:hover { background: var(--paper-deep); }
+.chip:active { transform: scale(0.96); }
+.chip:focus-visible { outline: 3px solid var(--focus-ink); outline-offset: 3px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+
+.board { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); column-gap: var(--space-md); }
+.board.is-masonry { --note-gap: 16px; grid-auto-rows: 4px; grid-auto-flow: row dense; align-items: start; }
+.board:not(.is-masonry) { row-gap: var(--space-md); }
+
+.note { position: relative; --tilt: 0deg; transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.note[hidden] { display: none; }
+.note.is-flying { transition: none; z-index: 5; }
+.note.is-flying .pin-media { box-shadow: 0 30px 50px -18px var(--shade); }
+.js .note.is-waiting { opacity: 0; transform: translateY(36px) scale(0.97); }
+
+/* a picture pin: the image itself, rounded, then its title under it */
+.pin-media {
+  display: block; width: 100%; padding: 0; border: 0; background: var(--paper-2); cursor: zoom-in; position: relative;
+  border-radius: var(--pin-r); overflow: hidden; isolation: isolate;
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.pin-media img { display: block; width: 100%; height: auto; transition: transform 0.6s var(--ease-out), filter var(--dur-short) var(--ease-out); }
+.pin-media::after { content: ""; position: absolute; inset: 0; background: var(--shade); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.pin-open {
+  position: absolute; top: var(--space-sm); right: var(--space-sm); z-index: 1; padding: 0.55em 1em; border-radius: 999px;
+  background: var(--red); color: var(--white); font-weight: 700; font-size: var(--text-sm); opacity: 0; translate: 0 -6px;
+  transition: opacity var(--dur-short) var(--ease-out), translate var(--dur-short) var(--ease-out);
+}
+.pin-media:hover { box-shadow: 0 18px 34px -16px var(--shade); }
+.pin-media:hover img { transform: scale(1.05); }
+.pin-media:hover::after, .pin-media:focus-visible::after { opacity: 0.35; }
+.pin-media:hover .pin-open, .pin-media:focus-visible .pin-open { opacity: 1; translate: 0 0; }
+.pin-media:active { transform: scale(0.985); }
+.pin-media:focus-visible { outline: 3px solid var(--focus-ink); outline-offset: 3px; }
+.pin-draw .pin-media img { filter: sepia(0.15); }
+
+.pin-title { margin-top: var(--space-xs); padding-inline: var(--space-2xs); font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
+.pin-title a { color: inherit; text-decoration: none; }
+.pin-title a:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.pin-title a:focus-visible { outline: 2px solid var(--focus-ink); outline-offset: 2px; }
+.pin-line { margin-top: var(--space-3xs); padding-inline: var(--space-2xs); font-size: var(--text-sm); color: var(--ink-2); line-height: 1.4; }
+
+/* a card pin: words set as a poster, in one of four grounds */
+.pin-card { border-radius: var(--pin-r); padding: var(--space-lg); background: var(--grain), var(--paper); box-shadow: inset 0 0 0 1px var(--rule); transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.pin-card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--rule), 0 18px 34px -18px var(--shade); }
+.pin-card .pin-title { margin-top: 0; padding: 0; font-size: var(--text-2xl); }
+.pin-card .pin-line { padding: 0; font-size: var(--text-md); margin-top: var(--space-xs); }
+.pin-card .pin-title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--pin-r); }
+.pin-card:has(a:focus-visible) { outline: 3px solid var(--focus-ink); outline-offset: 3px; }
+.pin-card .pin-title a:focus-visible { outline: none; }
+.pin-note { margin-top: var(--space-md); font-size: var(--text-sm); font-weight: 700; color: var(--red); }
+.pin-red { background: var(--red-card); box-shadow: none; --ink: var(--white); --ink-2: var(--white); --red: var(--white); }
+.pin-ink { background: var(--ink); box-shadow: none; --ink-2: var(--paper-deep); color: var(--white); }
+.pin-ink .pin-title, .pin-ink .pin-card-head { color: var(--white); }
+.pin-ink .pin-note { color: var(--red-glow); }
+.pin-cream { background: var(--grain), var(--paper-2); }
+.pin-card-head { font-family: var(--font-black); font-size: var(--text-3xl); line-height: 1; color: var(--ink); }
+
+.glance { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; gap: var(--space-xs); }
+.glance li { padding-left: var(--space-lg); position: relative; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.glance li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 12px; height: 2px; background: currentColor; }
+.armoury { margin: var(--space-md) 0 0; display: grid; gap: var(--space-sm); }
+.armoury div { border-top: 1px solid var(--rule); padding-top: var(--space-xs); }
+.armoury dt { font-weight: 700; }
+.armoury dd { margin: var(--space-3xs) 0 0; color: var(--ink-2); font-size: var(--text-sm); }
+.trials { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; gap: var(--space-sm); }
+.trials li { border-top: 1px solid var(--rule); padding-top: var(--space-xs); }
+.trials b { display: block; }
+.trials span { color: var(--ink-2); font-size: var(--text-sm); }
+.raven-links { display: grid; gap: var(--space-xs); margin-top: var(--space-md); }
+.raven-links a { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; background: var(--white); color: var(--ink); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; padding: 0 var(--space-md); text-align: center; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.raven-links a:first-child { background: var(--red); color: var(--white); }
+.raven-links a:hover { background: var(--paper-deep); color: var(--ink); }
+.raven-links a:focus-visible { outline: 3px solid var(--focus-ink); outline-offset: 3px; }
+
+/* a motto pin: the House's banner, its sigil and its words */
+.pin-motto { border-radius: var(--pin-r); padding: var(--space-xl) var(--space-lg); text-align: center; display: grid; justify-items: center; gap: var(--space-sm); background: var(--field); color: var(--charge); }
+.pin-motto .sigil { width: 76px; height: 76px; }
+.motto { font-family: var(--font-black); font-size: clamp(1.9rem, 1.4vw + 1.1rem, 2.5rem); line-height: 1.05; }
+.motto-of { font-size: var(--text-sm); font-style: italic; }
+.pin-motto[data-house="govresolve"] { --field: var(--house-govresolve-field); --charge: var(--house-govresolve-charge); }
+.pin-motto[data-house="pharmsignals"] { --field: var(--house-pharmsignals-field); --charge: var(--house-pharmsignals-charge); }
+.pin-motto[data-house="sovereign"] { --field: var(--house-sovereign-field); --charge: var(--house-sovereign-charge); }
+
+/* ---------- the closeup: a pin opened over the board ---------- */
+.closeup { padding: 0; border: 0; background: transparent; max-width: min(64rem, calc(100% - 2 * var(--gutter))); width: 100%; max-height: calc(100svh - 2 * var(--space-lg)); overflow: visible; color: var(--ink); }
+.closeup::backdrop { background: var(--shade); backdrop-filter: blur(6px); }
+.closeup[open] { opacity: 1; scale: 1; transition: opacity 0.3s var(--ease-out), scale 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.1), display 0.3s allow-discrete, overlay 0.3s allow-discrete; }
+@starting-style { .closeup[open] { opacity: 0; scale: 0.92; } }
+.closeup-card { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: var(--white); border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -30px var(--shade); max-height: calc(100svh - 2 * var(--space-lg)); }
+.closeup-media { margin: 0; background: var(--paper-2); display: grid; place-items: center; min-height: 0; }
+.closeup-media img { width: 100%; height: 100%; object-fit: contain; max-height: calc(100svh - 2 * var(--space-lg)); }
+.closeup-body { position: relative; padding: var(--space-2xl) var(--space-xl) var(--space-xl); overflow: auto; display: grid; align-content: start; gap: var(--space-xs); }
+.closeup-title { font-family: var(--font-display); font-weight: 800; font-size: var(--text-3xl); line-height: 1.05; letter-spacing: -0.015em; padding-right: var(--space-2xl); padding-bottom: var(--space-xs); background: var(--stroke) left bottom / min(100%, 14rem) 12px no-repeat; }
+.closeup-body .line { font-size: var(--text-lg); margin-top: var(--space-xs); }
+.closeup-body .actions { margin-top: var(--space-md); }
+.closeup-ride { margin-top: var(--space-md); justify-self: start; }
+.closeup-x {
+  position: absolute; top: var(--space-md); right: var(--space-md); width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--paper-2); color: var(--ink); font: inherit; font-size: 1.6rem; line-height: 1; transition: background-color var(--dur-micro) var(--ease-out);
+}
+.closeup-x:hover { background: var(--paper-deep); }
+.closeup-x:focus-visible { outline: 3px solid var(--focus-ink); outline-offset: 2px; }
+
+@media (max-width: 48rem) {
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-xs); }
+  .board.is-masonry { --note-gap: 10px; }
+  .pin-card { padding: var(--space-md); }
+  .pin-card .pin-title { font-size: var(--text-xl); }
+  .pin-card-head { font-size: var(--text-2xl); }
+  .pin-motto { padding: var(--space-lg) var(--space-sm); }
+  .pin-motto .sigil { width: 54px; height: 54px; }
+  .motto { font-size: 1.5rem; }
+  .pin-title { font-size: var(--text-md); }
+  .pin-open { display: none; }
+  .closeup-card { grid-template-columns: minmax(0, 1fr); overflow: auto; }
+  .closeup-media img { max-height: 42svh; }
+  .closeup-body { padding: var(--space-lg) var(--space-md); overflow: visible; }
+  .closeup-title { font-size: var(--text-2xl); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-media, .pin-media img, .pin-media::after, .pin-open, .pin-card, .closeup[open] { transition: none; }
+  .pin-media:hover img { transform: none; }
+}
+.foot { position: relative; z-index: var(--z-raised); background: var(--paper-2); border-top: 1px solid var(--rule); padding-block: var(--space-xl); }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); color: var(--ink-muted); font-size: var(--text-sm); }
+.foot a { color: var(--red); }
+.foot a:focus-visible { outline: 2px solid var(--focus-ink); outline-offset: 2px; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-btn, .house-label, .hud, .note, .chip, .cover, .cover-leaf { transition: none; }
+  .cover-leaf, .mist { display: none; }
+  .js .name-black, .js .plate img { clip-path: none; transition: none; }
+  .seal, .is-arrived .seal { transition: none; }
+  .js .note.is-waiting { opacity: 1; transform: rotate(var(--tilt)); }
+}
+
+/* ---------- narrow screens: the island above, the folio below ---------- */
+@media (max-width: 62rem) {
+  .folio-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .plate { max-width: 26rem; }
+}
+@media (max-width: 56rem) {
+  .stop { min-height: 150svh; padding-top: 50vh; }
+  .stop-island { padding-top: 46vh; }
+  .folio { position: relative; top: auto; width: 100%; padding: var(--space-md) var(--space-md) var(--space-lg); }
+  .folio-head { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .folio-head > span { display: none; }
+  .hud { left: var(--gutter); right: var(--gutter); bottom: var(--space-xs); }
+  .hud .next { flex: 1; }
+  .route { display: none; }
+  .house-label span { display: none; }
+  .top .ink-btn-small { white-space: nowrap; }
+  .seal { right: -6px; top: -26px; width: 60px; height: 60px; }
+  .seal .sigil { width: 36px; height: 36px; }
+  .house-label { padding: var(--space-2xs); }
+  .top nav .ink-btn:not(.ink-btn-red):not(.hurry) { display: none; }
+  .house-label { min-width: 44px; min-height: 44px; justify-content: center; }
+  .wordmark { font-size: var(--text-lg); white-space: nowrap; }
+  .ink-btn { white-space: normal; text-align: center; padding-block: var(--space-2xs); }
+}
+
+/* a short or middling screen: the legend folds to its one button, and the folio loses its quietest line */
+@media (max-width: 75rem) {
+  .hud .route { display: none; }
+}
+@media (max-height: 50rem) and (min-width: 56.01rem) {
+  .folio:not(.folio-hero) .folio-sub { display: none; }
+  .folio-sigil { width: 40px; height: 40px; margin-top: var(--space-sm); }
+  .name-house { margin-top: var(--space-xs); }
+  .line { font-size: var(--text-lg); margin-top: var(--space-sm); }
+  .actions { margin-top: var(--space-md); }
+}
+
+/* past the map the bar sits on paper of its own, over the board */
+.top { transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.top.is-solid { background: var(--white); box-shadow: 0 1px 0 var(--rule); }
+.top.is-solid .wordmark { background: none; }
+@media (prefers-reduced-motion: reduce) { .top { transition: none; } }
+
+/* ---------- the journey's thread: a crimson line along the top bar, as far as you have ridden ---------- */
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--red); transform-origin: left center; transform: scaleX(var(--p, 0)); pointer-events: none; }
+.top.is-solid .progress { opacity: 0; }
+
+/* the folio's numeral, outlined in crimson behind the page, rising as you arrive */
+.folio[data-num]::before {
+  content: attr(data-num); position: absolute; right: var(--space-lg); bottom: -0.12em; z-index: -1; pointer-events: none;
+  font-family: var(--font-black); font-size: clamp(6rem, 9vw, 11rem); line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--red);
+  opacity: 0; translate: 0 24px; transition: opacity 0.8s var(--ease-out) 0.4s, translate 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s;
+}
+.is-arrived .folio[data-num]::before { opacity: 0.4; translate: 0 0; }
+.no-webgl .folio[data-num]::before, html:not(.js) .folio[data-num]::before { opacity: 0.4; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .folio[data-num]::before { transition: none; opacity: 0.4; translate: 0 0; } }
+@media (max-width: 56rem) { .folio[data-num]::before { font-size: 5rem; right: var(--space-sm); } }
+
+/* ---------- the map's own furniture: a ruled frame, corner pieces, a rose and the seas named in italic, shown while the land is a map ---------- */
+.mapframe { position: absolute; inset: 0; pointer-events: none; opacity: var(--map, 0); }
+.mapframe::before { content: ""; position: absolute; inset: 14px; border: 2px solid var(--ink); box-shadow: inset 0 0 0 5px var(--paper-veil), inset 0 0 0 6px var(--ink); opacity: 0.55; }
+.mapframe::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 95% at 50% 50%, transparent 62%, var(--burn) 100%); }
+.mf-corner { position: absolute; width: 46px; height: 46px; border: 2px solid var(--red); opacity: 0.7; }
+.mf-tl { left: 24px; top: 24px; border-right: 0; border-bottom: 0; }
+.mf-tr { right: 24px; top: 24px; border-left: 0; border-bottom: 0; }
+.mf-bl { left: 24px; bottom: 24px; border-right: 0; border-top: 0; }
+.mf-br { right: 24px; bottom: 24px; border-left: 0; border-top: 0; }
+.sea-name { position: absolute; font-style: italic; font-size: var(--text-xl); color: var(--ink-2); opacity: 0.72; rotate: -8deg; white-space: nowrap; }
+.sea-a { left: 46%; top: 16%; }
+.sea-b { left: 40%; bottom: 14%; rotate: 6deg; }
+.rose { position: absolute; left: max(36px, 3vw); bottom: 40px; width: clamp(110px, 11vw, 170px); height: auto; opacity: 0.85; animation: rose-turn 90s linear infinite; }
+.rose .rk { fill: var(--ink); }
+.rose .rl { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.rose .rr { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.rose .rr-red { stroke: var(--red); stroke-width: 1.6; }
+.rose .rt { fill: none; stroke: var(--ink); stroke-width: 6; stroke-dasharray: 1.2 16.66; }
+.rose .rc { fill: var(--red); }
+.rose .rn { font-family: var(--font-black); font-size: 30px; fill: var(--red); }
+@keyframes rose-turn { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+@media (prefers-reduced-motion: reduce) { .rose { animation: none; } }
+@media (max-width: 56rem) { .sea-name, .rose { display: none; } .mf-corner { width: 28px; height: 28px; } }
+.no-webgl .mapframe, html:not(.js) .mapframe { display: none; }
+
+/* ---------- past the board: the codex, a plain site in the same ink ---------- */
+.codex { position: relative; z-index: var(--z-raised); background: var(--grain), var(--paper); padding-block: var(--section-gap-s); border-top: 3px double var(--ink); }
+.codex-alt { background: var(--grain), var(--paper-2); }
+.codex-head { text-align: center; margin-bottom: var(--space-2xl); }
+.codex-title { font-family: var(--font-black); font-weight: 400; font-size: clamp(2.6rem, 3.5vw + 1rem, 4.6rem); line-height: 1; color: var(--ink); padding-bottom: var(--space-sm); background: var(--stroke) center bottom / min(70%, 18rem) 14px no-repeat; }
+.codex-line { margin-top: var(--space-sm); font-style: italic; font-size: var(--text-lg); color: var(--ink-2); }
+
+.racks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-lg); }
+.rack { position: relative; padding: var(--space-lg) var(--space-lg) var(--space-2xl); background: var(--white); border: 1px solid var(--rule); border-top: 4px solid var(--red); box-shadow: 0 18px 34px -22px var(--lift); }
+.rack-num { position: absolute; right: var(--space-md); bottom: var(--space-2xs); font-family: var(--font-black); font-size: var(--text-3xl); color: transparent; -webkit-text-stroke: 1px var(--red); }
+.rack h3 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); }
+.tools { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.tools li { padding: 0.3em 0.8em; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: var(--text-sm); }
+
+/* the chronicle: seals down a red thread */
+.chronicle { list-style: none; margin: 0 auto; padding: 0; max-width: 44rem; position: relative; display: grid; gap: var(--space-lg); }
+.chronicle::before { content: ""; position: absolute; left: 21px; top: 8px; bottom: 8px; width: 2px; background: var(--red); }
+.chronicle li { position: relative; padding-left: 68px; }
+.chronicle li::before {
+  content: ""; position: absolute; left: 4px; top: 2px; width: 36px; height: 36px; border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 38% 34%, var(--red-hot), var(--wax) 55%, var(--wax-dark)); box-shadow: 0 2px 0 var(--wax-dark);
+}
+.chronicle h3 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); line-height: 1.2; }
+.chronicle p { color: var(--ink-2); font-style: italic; }
+
+/* the letter: one sealed page */
+.letter-band { background: var(--grain), var(--paper-deep); }
+.letter { position: relative; max-width: 40rem; margin: 0 auto; text-align: center; padding: var(--space-2xl) var(--space-xl); background: var(--grain), var(--paper); border: 1px solid var(--rule); box-shadow: 0 30px 60px -30px var(--lift); }
+.letter-actions { justify-content: center; }
+.letter-seal {
+  position: absolute; left: 50%; top: -34px; translate: -50% 0; width: 68px; height: 68px; display: grid; place-items: center;
+  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%; background: radial-gradient(circle at 38% 34%, var(--red-hot), var(--wax) 55%, var(--wax-dark));
+  box-shadow: 0 3px 0 var(--wax-dark); font-family: var(--font-black); font-size: 2.2rem; color: var(--paper);
+}
+
+/* a quiet reveal for the codex, only where script runs */
+.js [data-reveal] { transition: opacity 0.7s var(--ease-out), translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.js [data-reveal]:not(.is-in) { opacity: 0; translate: 0 28px; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal], .js [data-reveal]:not(.is-in) { transition: none; opacity: 1; translate: none; } }
+
+/* the section links join the top bar once you are past the map */
+.codex-nav { display: none; gap: var(--space-lg); align-items: center; margin-right: var(--space-sm); }
+.codex-nav a { color: var(--ink); text-decoration: none; font-weight: 700; padding-block: var(--space-2xs); border-bottom: 2px solid transparent; transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.codex-nav a:hover { color: var(--red); border-bottom-color: var(--red); }
+.codex-nav a:focus-visible { outline: 2px solid var(--focus-ink); outline-offset: 3px; }
+.top nav { align-items: center; }
+@media (min-width: 62rem) {
+  .top.is-solid .codex-nav { display: flex; }
+  .top.is-solid nav .ink-btn:not(.ink-btn-red) { display: none; }
+}
+
+/* ---------- the map answers you: labels open to their motto ---------- */
+.house-label .tip { display: none; font-style: italic; font-weight: 400; color: var(--red); padding-left: var(--space-2xs); border-left: 1px solid var(--rule); margin-left: var(--space-2xs); }
+.house-label:hover .tip, .house-label:focus-visible .tip { display: inline; }
+.house-label:hover { z-index: 3; box-shadow: 0 10px 20px -8px var(--lift); }
+
+/* the one line that says who this is */
+.role { margin-top: var(--space-sm); font-weight: 700; font-size: var(--text-md); color: var(--red-deep); }
+
+/* the field map: a small parchment map in the corner while you ride */
+.fieldmap {
+  position: absolute; right: var(--edge); bottom: calc(var(--space-lg) + 64px); width: clamp(150px, 12vw, 190px); aspect-ratio: 1; pointer-events: none;
+  opacity: 0; translate: 0 12px; transition: opacity var(--dur-short) var(--ease-out), translate var(--dur-short) var(--ease-out);
+  box-shadow: 0 16px 30px -14px var(--lift); rotate: 1.2deg;
+}
+.fieldmap.is-on { opacity: 1; translate: 0 0; pointer-events: auto; }
+.fieldmap canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+.fieldmap::before { content: ""; position: absolute; top: -10px; left: 34%; width: 32%; height: 22px; background: var(--tape); rotate: -3deg; box-shadow: 0 1px 2px var(--lift); }
+
+/* the invitation under the map */
+.scroll-cue {
+  position: absolute; left: 64%; bottom: calc(var(--space-lg) + 64px); translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-2xs);
+  font-style: italic; font-size: var(--text-md); color: var(--ink-2); opacity: var(--cue, 0); pointer-events: none; white-space: nowrap;
+}
+.quill { width: 2px; height: 34px; background: linear-gradient(var(--red), transparent); transform-origin: top; animation: quill 1.8s var(--ease-out) infinite; }
+@keyframes quill { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .quill { animation: none; } .fieldmap { transition: none; } }
+@media (max-width: 56rem) { .fieldmap { display: none; } .scroll-cue { left: 50%; bottom: auto; top: 44vh; font-size: var(--text-sm); } }
+@media (max-width: 30rem) { .top nav .hurry { display: none; } }

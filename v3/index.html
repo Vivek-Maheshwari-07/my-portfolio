@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vivek Maheshwari, an atlas of the north</title>
+    <meta name="description" content="Vivek Maheshwari builds AI that has to be right: cited answers, checked evidence, honest refusals. Six projects as six Houses on a snowy island." />
+    <meta name="theme-color" content="#e9dfc9" />
+    <meta property="og:title" content="Vivek Maheshwari, an atlas of the north" />
+    <meta property="og:description" content="Six projects as six Houses on a snowy island, drawn live in 3D." />
+    <meta property="og:image" content="/poster.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/terrain/height.u16.deflate" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="/terrain/masks.u8.deflate" as="fetch" crossorigin="anonymous" />
+    <script>
+      document.documentElement.classList.add('js');
+      try { if (sessionStorage.getItem('atlas3-seen') === '1') document.documentElement.classList.add('is-repeat'); } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="../src/v3/v3.css" />
+    <script type="module" src="../src/v3/main.ts"></script>
+  </head>
+  <body>
+    <div class="cover" role="status">
+      <div class="cover-leaf cover-leaf-l"></div>
+      <div class="cover-leaf cover-leaf-r"></div>
+      <div class="cover-face">
+        <p class="loader-title">Atlas of the North</p>
+        <p class="loader-text">Inking the map <span class="loader-pct" aria-hidden="true"><span id="load-pct">000</span>%</span></p>
+      </div>
+    </div>
+    <div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <a class="skip" href="#board">Skip to every project</a>
+
+    <header class="top">
+      <span class="progress" aria-hidden="true"></span>
+      <a class="wordmark" href="#island">Vivek Maheshwari</a>
+      <nav aria-label="Shortcuts">
+        <span class="codex-nav"><a href="#board">Board</a><a href="#armoury">Armoury</a><a href="#chronicle">Chronicle</a></span>
+        <a class="ink-btn ink-btn-small hurry" href="#board">In a hurry?</a>
+        <a class="ink-btn ink-btn-small ink-btn-red" href="#letter">Email me</a>
+      </nav>
+    </header>
+
+    <div class="world" aria-hidden="true">
+      <canvas id="realm"></canvas>
+      <div class="mapframe">
+        <span class="mf-corner mf-tl"></span><span class="mf-corner mf-tr"></span><span class="mf-corner mf-bl"></span><span class="mf-corner mf-br"></span>
+        <p class="sea-name sea-a">The Cold Sea</p>
+        <p class="sea-name sea-b">The Sea of Ink</p>
+        <svg class="rose" viewBox="-20 -34 240 254" role="presentation">
+          <defs>
+            <g id="rose-pt"><path class="rk" d="M100 6 L100 100 L89 100 Z" /><path class="rl" d="M100 6 L111 100 L100 100 Z" /></g>
+            <g id="rose-pt2"><path class="rk" d="M100 38 L100 100 L94 100 Z" /><path class="rl" d="M100 38 L106 100 L100 100 Z" /></g>
+          </defs>
+          <circle class="rr" cx="100" cy="100" r="96" />
+          <circle class="rt" cx="100" cy="100" r="91" />
+          <circle class="rr" cx="100" cy="100" r="86" />
+          <circle class="rr rr-red" cx="100" cy="100" r="30" />
+          <use href="#rose-pt2" transform="rotate(45 100 100)" /><use href="#rose-pt2" transform="rotate(135 100 100)" />
+          <use href="#rose-pt2" transform="rotate(225 100 100)" /><use href="#rose-pt2" transform="rotate(315 100 100)" />
+          <use href="#rose-pt" /><use href="#rose-pt" transform="rotate(90 100 100)" />
+          <use href="#rose-pt" transform="rotate(180 100 100)" /><use href="#rose-pt" transform="rotate(270 100 100)" />
+          <circle class="rc" cx="100" cy="100" r="5" />
+          <text class="rn" x="100" y="-8" text-anchor="middle">N</text>
+        </svg>
+      </div>
+      <div id="labels" class="labels"></div>
+      <div class="fieldmap"><canvas width="360" height="360"></canvas></div>
+      <p class="scroll-cue"><span class="quill"></span>Scroll to ride</p>
+    </div>
+
+    <main>
+      <div class="journey" id="journey">
+        <section class="stop stop-island" id="island" data-name="The island" aria-labelledby="h-island">
+          <article class="folio folio-hero">
+            <header class="folio-head folio-head-hero">
+              <h1 id="h-island" class="name-black">Vivek Maheshwari</h1>
+            </header>
+            <p class="role">AI and full-stack engineer, third-year CSE at CHARUSAT. Open to internships.</p>
+            <p class="line">I build AI that has to be right: cited answers, checked evidence, and an honest “I don’t know”.</p>
+            <div class="actions">
+              <a class="ink-btn ink-btn-red" href="#govresolve">Begin the journey</a>
+              <a class="ink-btn" href="mailto:vivekmaheshwari115@gmail.com">Email</a>
+              <a class="ink-btn" href="https://github.com/Vivek-Maheshwari-07">GitHub</a>
+              <a class="ink-btn" href="https://www.linkedin.com/in/vivek-maheshwari-6373503b4/">LinkedIn</a>
+            </div>
+          </article>
+        </section>
+
+        <section class="stop" id="govresolve" data-name="House I of VI" data-place="A hall of records in a snowy valley" aria-labelledby="h-gov">
+          <article class="folio" data-house="govresolve">
+            <span class="seal" aria-hidden="true"></span>
+            <header class="folio-head"><span>Folio I</span><p class="folio-title">Atlas of the North</p><span>House I of VI</span></header>
+            <p class="folio-sub"><span>A hall of records in a snowy valley</span><span class="words">“Word for word”</span></p>
+            <div class="folio-body">
+              <div class="folio-text">
+                <h2 id="h-gov" class="name name-house">GovResolve</h2>
+                <p class="line">GovResolve-AI answers questions on Gujarat government orders, quotes them word for word, and flags later amendments.</p>
+                <ul class="facts"><li>SFIC 2026 Grand Finale finalist</li><li>366 resolutions indexed, 656 passing tests</li></ul>
+                <p class="stack">Python, hybrid RAG, Ollama, Tesseract OCR, React</p>
+                <div class="actions"><a class="ink-btn" href="https://github.com/Vivek-Maheshwari-07/GovResolve-AI">Read the code</a></div>
+              </div>
+              <figure class="plate"><img src="/v2/plates/govresolve.webp" width="960" height="680" alt="Ink engraving of the hall of records, House GovResolve, on the map" /></figure>
+            </div>
+          </article>
+        </section>
+
+        <section class="stop" id="provenance" data-name="House II of VI" aria-labelledby="h-prov">
+          <article class="folio" data-house="provenance">
+            <span class="seal" aria-hidden="true"></span>
+            <header class="folio-head"><span>Folio II</span><p class="folio-title">Atlas of the North</p><span>House II of VI</span></header>
+            <p class="folio-sub"><span>A watchtower on the cliffs</span><span class="words">“What is ours stays ours”</span></p>
+            <div class="folio-body">
+              <div class="folio-text">
+                <h2 id="h-prov" class="name name-house">Provenance</h2>
+                <p class="line">Provenance proves an image is yours even after it has been cropped, filtered or sent through WhatsApp.</p>
+                <ul class="facts"><li>151 of 160 real copies proven in a sealed blind test</li><li>0 of 2,000 unrelated photos wrongly claimed</li></ul>
+                <p class="stack">FastAPI, CLIP, DINOv2, SIFT, React, MongoDB</p>
+                <div class="actions">
+                  <a class="ink-btn" href="https://cs-26052-project-1-digital-asset-pr.vercel.app">Open it live</a>
+                  <a class="ink-btn" href="https://github.com/Vivek-Maheshwari-07/CS26052_Project_1_Digital_Asset_Protection">Read the code</a>
+                </div>
+              </div>
+              <figure class="plate"><img src="/v2/plates/provenance.webp" width="960" height="680" alt="Ink engraving of the watchtower on the cliffs, House Provenance" /></figure>
+            </div>
+          </article>
+        </section>
+
+        <section class="stop" id="pharmsignals" data-name="House III of VI" aria-labelledby="h-pharm">
+          <article class="folio" data-house="pharmsignals">
+            <span class="seal" aria-hidden="true"></span>
+            <header class="folio-head"><span>Folio III</span><p class="folio-title">Atlas of the North</p><span>House III of VI</span></header>
+            <p class="folio-sub"><span>A healer’s keep by a half-frozen river</span><span class="words">“We see the harm first”</span></p>
+            <div class="folio-body">
+              <div class="folio-text">
+                <h2 id="h-pharm" class="name name-house">PharmSignals</h2>
+                <p class="line">PharmSignals finds drug-safety signals in openFDA reports and checks regulatory dossiers for missing sections.</p>
+                <ul class="facts"><li>Team lead at IBM Bobathon 2026</li><li>Its backtest flags the Vioxx signal 242 days early</li></ul>
+                <p class="stack">Python, scikit-learn, openFDA, Gemini</p>
+                <div class="actions">
+                  <a class="ink-btn" href="https://pharmsignals.vercel.app">Open it live</a>
+                  <a class="ink-btn" href="https://github.com/Vivek-Maheshwari-07/bob-ai-hackathon--DemonSlayer">Read the code</a>
+                </div>
+              </div>
+              <figure class="plate"><img src="/v2/plates/pharmsignals.webp" width="960" height="680" alt="Ink engraving of the healer's keep by the river, House PharmSignals" /></figure>
+            </div>
+          </article>
+        </section>
+
+        <section class="stop" id="sovereign" data-name="House IV of VI" aria-labelledby="h-sov">
+          <article class="folio" data-house="sovereign">
+            <span class="seal" aria-hidden="true"></span>
+            <header class="folio-head"><span>Folio IV</span><p class="folio-title">Atlas of the North</p><span>House IV of VI</span></header>
+            <p class="folio-sub"><span>A walled fortress with no roads in or out</span><span class="words">“Nothing leaves the walls”</span></p>
+            <div class="folio-body">
+              <div class="folio-text">
+                <h2 id="h-sov" class="name name-house">Sovereign</h2>
+                <p class="line">Sovereign AI Workbench is an offline AI agent for confidential plant engineering work. Nothing leaves the machine.</p>
+                <ul class="facts"><li>Built for Smart India Hackathon 2026</li><li>Routes each task to the right local model</li></ul>
+                <p class="stack">Python, Ollama, ChromaDB, Docker, Streamlit</p>
+                <div class="actions"><a class="ink-btn" href="https://github.com/Vivek-Maheshwari-07/SIH_2026_sovereign-workbench">Read the code</a></div>
+              </div>
+              <figure class="plate"><img src="/v2/plates/sovereign.webp" width="960" height="680" alt="Ink engraving of the walled fortress, House Sovereign" /></figure>
+            </div>
+          </article>
+        </section>
+
+        <section class="stop" id="intervue" data-name="House V of VI" aria-labelledby="h-int">
+          <article class="folio" data-house="intervue">
+            <span class="seal" aria-hidden="true"></span>
+            <header class="folio-head"><span>Folio V</span><p class="folio-title">Atlas of the North</p><span>House V of VI</span></header>
+            <p class="folio-sub"><span>A tourney ground, the trial of questions</span><span class="words">“Every answer is weighed”</span></p>
+            <div class="folio-body">
+              <div class="folio-text">
+                <h2 id="h-int" class="name name-house">Intervue</h2>
+                <p class="line">Intervue AI is a technical interviewer that raises or lowers the difficulty after every answer.</p>
+                <ul class="facts"><li>Questions grounded in a curriculum with RAG</li><li>Ends with strengths, gaps and next steps</li></ul>
+                <p class="stack">FastAPI, ChromaDB, Qwen3 on Ollama, React 19</p>
+                <div class="actions">
+                  <a class="ink-btn" href="https://intervue-ai-phi-vert.vercel.app">Open it live</a>
+                  <a class="ink-btn" href="https://github.com/Vivek-Maheshwari-07/intervue-ai">Read the code</a>
+                </div>
+              </div>
+              <figure class="plate"><img src="/v2/plates/intervue.webp" width="960" height="680" alt="Ink engraving of the tourney ground, House Intervue" /></figure>
+            </div>
+          </article>
+        </section>
+
+        <section class="stop" id="erp" data-name="House VI of VI" aria-labelledby="h-erp">
+          <article class="folio" data-house="erp">
+            <span class="seal" aria-hidden="true"></span>
+            <header class="folio-head"><span>Folio VI</span><p class="folio-title">Atlas of the North</p><span>House VI of VI</span></header>
+            <p class="folio-sub"><span>A forge town by the sea</span><span class="words">“The ledger never lies”</span></p>
+            <div class="folio-body">
+              <div class="folio-text">
+                <h2 id="h-erp" class="name name-house">Hari Krupa</h2>
+                <p class="line">Hari Krupa ERP runs inventory, orders, GST billing and payroll for an engineering business.</p>
+                <ul class="facts"><li>Separate access for staff and owners</li><li>Email OTPs and order confirmations</li></ul>
+                <p class="stack">React, Node, Express, MySQL</p>
+                <div class="actions"><a class="ink-btn" href="https://github.com/Vivek-Maheshwari-07/Engineering-Business-System">Read the code</a></div>
+              </div>
+              <figure class="plate"><img src="/v2/plates/erp.webp" width="960" height="680" alt="Ink engraving of the forge town by the sea, House Hari Krupa" /></figure>
+            </div>
+          </article>
+        </section>
+
+        <section class="stop" id="trials" data-name="The Trials" aria-labelledby="h-trials">
+          <article class="folio">
+            <header class="folio-head"><span>Folio VII</span><p class="folio-title">Atlas of the North</p><span>The Trials</span></header>
+            <p class="folio-sub"><span>A field of planted banners</span><span class="words">Hackathons I have ridden to</span></p>
+            <h2 id="h-trials" class="name name-house">The Trials</h2>
+            <table class="ledger">
+              <caption class="visually-hidden">Hackathon results</caption>
+              <colgroup><col class="c-event" /><col class="c-result" /><col /></colgroup>
+              <thead><tr><th scope="col">Event</th><th scope="col">Result</th><th scope="col">Built</th></tr></thead>
+              <tbody>
+                <tr><td>SFIC 2026</td><td>Grand Finale finalist</td><td>GovResolve-AI</td></tr>
+                <tr><td>Odoo Hackathon 2026</td><td>Finalist</td><td>AssetFlow</td></tr>
+                <tr><td>IBM Bobathon 2026</td><td>Team lead</td><td>PharmSignals</td></tr>
+                <tr><td>Smart India Hackathon 2026</td><td>Entry, ISRO and plant tracks</td><td>Sovereign AI Workbench, SatQuery AI</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </section>
+
+        <section class="stop" id="raven" data-name="The Rookery" aria-labelledby="h-raven">
+          <article class="folio">
+            <header class="folio-head"><span>Folio VIII</span><p class="folio-title">Atlas of the North</p><span>The Rookery</span></header>
+            <p class="folio-sub"><span>A tower at the south end of the map</span><span class="words">The last stop</span></p>
+            <h2 id="h-raven" class="name name-house">Send a raven</h2>
+            <p class="line">Third-year CSE at CSPIT, CHARUSAT, open to AI/ML and full-stack internships.</p>
+            <div class="actions">
+              <a class="ink-btn ink-btn-red" href="mailto:vivekmaheshwari115@gmail.com">vivekmaheshwari115@<wbr />gmail.com</a>
+              <a class="ink-btn" href="https://www.linkedin.com/in/vivek-maheshwari-6373503b4/">LinkedIn</a>
+              <a class="ink-btn" href="https://github.com/Vivek-Maheshwari-07">GitHub</a>
+            </div>
+          </article>
+        </section>
+        <section class="stop stop-last stop-ascent" id="ascent" data-name="The ascent" aria-labelledby="h-ascent">
+          <div class="ascent-card"><h2 id="h-ascent" class="ascent-title">The whole island</h2><p class="ascent-line">Every House, pinned to one board below.</p></div>
+        </section>
+      </div>
+
+      <section class="board-band" id="board" aria-labelledby="h-board">
+        <div class="container">
+          <header class="board-head">
+            <h2 id="h-board" class="board-title">The Board</h2>
+            <p class="board-line">Every House and every project, pinned in one place.</p>
+          </header>
+          <div class="filters" role="group" aria-label="Show pins">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI</button>
+            <button type="button" class="chip" data-filter="web" aria-pressed="false">Full-stack</button>
+            <button type="button" class="chip" data-filter="draw" aria-pressed="false">Drawings</button>
+          </div>
+          <ul class="board">
+            <li class="note pin" data-tags="ai" data-from="govresolve">
+              <button type="button" class="pin-media" aria-label="Open GovResolve-AI up close"><img src="/work/govresolve.webp" width="800" height="509" loading="lazy" alt="GovResolve-AI answering a question with the cited page highlighted" /><span class="pin-open" aria-hidden="true">Open</span></button>
+              <h3 class="pin-title"><a href="#govresolve">GovResolve-AI</a></h3>
+            </li>
+            <li class="note pin" data-tags="ai" data-from="provenance">
+              <button type="button" class="pin-media" aria-label="Open Provenance up close"><img src="/work/provenance.webp" width="1200" height="750" loading="lazy" alt="Provenance matching a registered original to a suspected copy" /><span class="pin-open" aria-hidden="true">Open</span></button>
+              <h3 class="pin-title"><a href="#provenance">Provenance</a></h3>
+            </li>
+            <li class="note pin" data-tags="ai" data-from="pharmsignals">
+              <button type="button" class="pin-media" aria-label="Open PharmSignals up close"><img src="/work/pharmsignals.webp" width="1200" height="570" loading="lazy" alt="PharmSignals dashboard with confirmed safety signals" /><span class="pin-open" aria-hidden="true">Open</span></button>
+              <h3 class="pin-title"><a href="#pharmsignals">PharmSignals</a></h3>
+            </li>
+            <li class="note pin" data-tags="ai" data-from="sovereign">
+              <button type="button" class="pin-media" aria-label="Open Sovereign AI Workbench up close"><img src="/work/sovereign.webp" width="1200" height="675" loading="lazy" alt="Sovereign AI Workbench running its offline proof script" /><span class="pin-open" aria-hidden="true">Open</span></button>
+              <h3 class="pin-title"><a href="#sovereign">Sovereign AI</a></h3>
+            </li>
+            <li class="note pin" data-tags="ai web" data-from="intervue">
+              <button type="button" class="pin-media" aria-label="Open Intervue AI up close"><img src="/work/intervue.webp" width="1200" height="750" loading="lazy" alt="Intervue AI candidate roster, ready to start an interview" /><span class="pin-open" aria-hidden="true">Open</span></button>
+              <h3 class="pin-title"><a href="#intervue">Intervue AI</a></h3>
+            </li>
+            <li class="note pin pin-draw" data-tags="web" data-from="erp">
+              <button type="button" class="pin-media" aria-label="Open Hari Krupa ERP up close"><img src="/v2/plates/erp.webp" width="960" height="680" loading="lazy" alt="Ink engraving of the forge town, House Hari Krupa" /><span class="pin-open" aria-hidden="true">Open</span></button>
+              <h3 class="pin-title"><a href="#erp">Hari Krupa ERP</a></h3>
+            </li>
+            <li class="note pin pin-card pin-red" data-tags="ai web">
+              <p class="pin-card-head">At a glance</p>
+              <ul class="glance">
+                <li>Third-year CSE, CHARUSAT</li>
+                <li>SFIC 2026 Grand Finale finalist</li>
+                <li>Open to AI/ML internships</li>
+              </ul>
+            </li>
+            <li class="note pin pin-motto" data-tags="ai" data-house="govresolve">
+              <p class="motto">Word for word</p>
+              <p class="motto-of">House GovResolve</p>
+            </li>
+            <li class="note pin pin-draw" data-tags="draw" data-house="provenance">
+              <button type="button" class="pin-media" aria-label="Open the watchtower drawing up close"><img src="/v2/plates/provenance.webp" width="960" height="680" loading="lazy" alt="Ink engraving of the watchtower on the cliffs, House Provenance" /><span class="pin-open" aria-hidden="true">Open</span></button>
+              <h3 class="pin-title">The watchtower</h3>
+            </li>
+            <li class="note pin pin-card pin-ink" data-tags="web">
+              <h3 class="pin-title"><a href="https://github.com/Vivek-Maheshwari-07/odoo-hackathon-2026">AssetFlow</a></h3>
+              <p class="pin-line">Asset tracking and shared booking.</p>
+              <p class="pin-note">Odoo Hackathon 2026 finalist</p>
+            </li>
+            <li class="note pin pin-draw" data-tags="draw" data-house="govresolve">
+              <button type="button" class="pin-media" aria-label="Open the hall of records drawing up close"><img src="/v2/plates/govresolve.webp" width="960" height="680" loading="lazy" alt="Ink engraving of the hall of records, House GovResolve" /><span class="pin-open" aria-hidden="true">Open</span></button>
+              <h3 class="pin-title">The hall of records</h3>
+            </li>
+            <li class="note pin pin-card pin-cream" data-tags="ai">
+              <h3 class="pin-title"><a href="https://github.com/Vivek-Maheshwari-07/Demon_Slayer-VIvek">Episteme</a></h3>
+              <p class="pin-line">Research answers, with citations.</p>
+            </li>
+            <li class="note pin pin-motto" data-tags="ai" data-house="pharmsignals">
+              <p class="motto">We see the harm first</p>
+              <p class="motto-of">House PharmSignals</p>
+            </li>
+            <li class="note pin pin-draw" data-tags="draw" data-house="pharmsignals">
+              <button type="button" class="pin-media" aria-label="Open the healer's keep drawing up close"><img src="/v2/plates/pharmsignals.webp" width="960" height="680" loading="lazy" alt="Ink engraving of the healer's keep by the river, House PharmSignals" /><span class="pin-open" aria-hidden="true">Open</span></button>
+              <h3 class="pin-title">The healer’s keep</h3>
+            </li>
+            <li class="note pin pin-card pin-cream" data-tags="web">
+              <h3 class="pin-title"><a href="https://apna-seher.vercel.app">Apna Seher</a></h3>
+              <p class="pin-line">City hospitals and services.</p>
+            </li>
+            <li class="note pin pin-card pin-red" data-tags="web">
+              <h3 class="pin-title"><a href="https://github.com/Vivek-Maheshwari-07/Gayatri_Handicraft">Gayatri Handicraft</a></h3>
+              <p class="pin-line">An offline Flutter ledger, 162 tests.</p>
+            </li>
+            <li class="note pin pin-draw" data-tags="draw" data-house="sovereign">
+              <button type="button" class="pin-media" aria-label="Open the fortress drawing up close"><img src="/v2/plates/sovereign.webp" width="960" height="680" loading="lazy" alt="Ink engraving of the walled fortress, House Sovereign" /><span class="pin-open" aria-hidden="true">Open</span></button>
+              <h3 class="pin-title">The fortress</h3>
+            </li>
+            <li class="note pin pin-motto" data-tags="ai" data-house="sovereign">
+              <p class="motto">Nothing leaves the walls</p>
+              <p class="motto-of">House Sovereign</p>
+            </li>
+            <li class="note pin pin-card pin-cream" data-tags="web">
+              <h3 class="pin-title"><a href="https://github.com/Vivek-Maheshwari-07/dayflow-hrms">DayFlow HRMS</a></h3>
+              <p class="pin-line">Attendance, leave, payroll.</p>
+            </li>
+            <li class="note pin pin-draw" data-tags="draw" data-house="intervue">
+              <button type="button" class="pin-media" aria-label="Open the tourney ground drawing up close"><img src="/v2/plates/intervue.webp" width="960" height="680" loading="lazy" alt="Ink engraving of the tourney ground, House Intervue" /><span class="pin-open" aria-hidden="true">Open</span></button>
+              <h3 class="pin-title">The tourney ground</h3>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="codex" id="armoury" aria-labelledby="h-armoury">
+        <div class="container">
+          <header class="codex-head">
+            <h2 id="h-armoury" class="codex-title">The Armoury</h2>
+            <p class="codex-line">The tools I build with, hung on four racks.</p>
+          </header>
+          <div class="racks">
+            <article class="rack" data-reveal><span class="rack-num">I</span><h3>Languages</h3><ul class="tools"><li>Python</li><li>C++</li><li>Java</li><li>TypeScript</li><li>Dart</li><li>SQL</li></ul></article>
+            <article class="rack" data-reveal><span class="rack-num">II</span><h3>AI and ML</h3><ul class="tools"><li>RAG</li><li>ChromaDB</li><li>Ollama</li><li>scikit-learn</li><li>CLIP</li><li>Tesseract</li></ul></article>
+            <article class="rack" data-reveal><span class="rack-num">III</span><h3>Apps</h3><ul class="tools"><li>React</li><li>FastAPI</li><li>Node</li><li>Express</li><li>Flutter</li><li>Streamlit</li></ul></article>
+            <article class="rack" data-reveal><span class="rack-num">IV</span><h3>Data and ops</h3><ul class="tools"><li>MySQL</li><li>MongoDB</li><li>Docker</li></ul></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="codex codex-alt" id="chronicle" aria-labelledby="h-chronicle">
+        <div class="container">
+          <header class="codex-head">
+            <h2 id="h-chronicle" class="codex-title">The Chronicle</h2>
+            <p class="codex-line">Trials ridden and seals earned so far.</p>
+          </header>
+          <ol class="chronicle">
+            <li data-reveal><h3>SFIC 2026</h3><p>Grand Finale finalist with GovResolve-AI</p></li>
+            <li data-reveal><h3>Odoo Hackathon 2026</h3><p>Finalist with AssetFlow</p></li>
+            <li data-reveal><h3>IBM Bobathon 2026</h3><p>Team lead on PharmSignals</p></li>
+            <li data-reveal><h3>Smart India Hackathon 2026</h3><p>Entry on the ISRO and plant tracks</p></li>
+            <li data-reveal><h3>NPTEL, IIT Kharagpur</h3><p>Certified in DBMS</p></li>
+            <li data-reveal><h3>CSPIT, CHARUSAT</h3><p>Third year of CSE</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="codex letter-band" id="letter" aria-labelledby="h-letter">
+        <div class="container">
+          <article class="letter" data-reveal>
+            <span class="letter-seal" aria-hidden="true">V</span>
+            <h2 id="h-letter" class="codex-title">Send a raven</h2>
+            <p class="codex-line">Open to AI/ML and full-stack internships.</p>
+            <div class="actions letter-actions">
+              <a class="ink-btn ink-btn-red" href="mailto:vivekmaheshwari115@gmail.com">vivekmaheshwari115@<wbr />gmail.com</a>
+              <a class="ink-btn" href="https://www.linkedin.com/in/vivek-maheshwari-6373503b4/">LinkedIn</a>
+              <a class="ink-btn" href="https://github.com/Vivek-Maheshwari-07">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <aside class="hud" id="hud" aria-label="Journey">
+      <ol class="route" id="route"></ol>
+      <a class="ink-btn ink-btn-red next" id="next" href="#govresolve">Next: House GovResolve</a>
+    </aside>
+
+    <footer class="foot">
+      <div class="container foot-row">
+        <p>Vivek Maheshwari, Gujarat, 2027</p>
+        <p>Earlier drafts: <a href="/v2/">the paper atlas</a> and <a href="/">the first version</a>.</p>
+      </div>
+    </footer>
+
+    <dialog class="closeup" id="closeup" aria-labelledby="closeup-title" data-lenis-prevent>
+      <div class="closeup-card">
+        <figure class="closeup-media"><img src="/v2/plates/govresolve.webp" width="960" height="680" alt="" /></figure>
+        <div class="closeup-body">
+          <button type="button" class="closeup-x" aria-label="Close">×</button>
+          <h3 id="closeup-title" class="closeup-title"></h3>
+          <div class="closeup-more"></div>
+          <a class="ink-btn ink-btn-red closeup-ride" href="#island">Ride to it on the map</a>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
