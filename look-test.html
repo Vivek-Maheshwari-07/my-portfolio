@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The North, look test</title>
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="A look test of the snowy northern land for Vivek Maheshwari's portfolio, from morning to blue hour." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/look/look.css" />
+    <script type="module" src="./src/look/main.ts"></script>
+  </head>
+  <body>
+    <canvas id="land" aria-label="A snowy northern land with mountains, pine forests, frozen lakes, a cold sea and seven castles"></canvas>
+    <div id="labels" class="labels"></div>
+    <p id="status" class="status" role="status">This look test needs JavaScript and WebGL 2.</p>
+
+    <section class="hud" aria-labelledby="hud-title">
+      <h1 id="hud-title">The North, look test</h1>
+      <p class="hud-note">Drag to look around, scroll to zoom. Pick a House to visit it.</p>
+
+      <div class="row" role="group" aria-label="View">
+        <button type="button" data-view="above" aria-pressed="false">From above</button>
+        <button type="button" data-view="hall" aria-pressed="true">Great hall</button>
+        <button type="button" data-view="valley" aria-pressed="false">Valley</button>
+        <button type="button" data-view="coast" aria-pressed="false">Coast</button>
+      </div>
+      <div class="row houses" id="house-row" role="group" aria-label="Houses"></div>
+
+      <label class="time" for="time">
+        <span>Time of day: <strong id="time-name">Morning</strong></span>
+        <input id="time" type="range" min="0" max="1000" step="1" value="120" />
+      </label>
+
+      <div class="row">
+        <button type="button" id="dive">Dive into the map</button>
+        <button type="button" id="snow" aria-pressed="true">Snowfall</button>
+      </div>
+
+      <p id="stats" class="stats"></p>
+    </section>
+  </body>
+</html>
